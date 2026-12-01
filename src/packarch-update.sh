@@ -7,7 +7,7 @@
 # General variables
 name="packarch-update"
 _name="Packarch-Update"
-version="5.0.0"
+version="5.0.1"
 option="${1}"
 
 # Define the directory containing libraries

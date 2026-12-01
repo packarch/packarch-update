@@ -6,7 +6,7 @@
 # DrWeb56 <borodaxxx@gmail.com>, 2025
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 5.0.0\n"
+"Project-Id-Version: Packarch-Update 5.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-09-17 13:25+0500\n"
@@ -73,7 +73,7 @@ msgstr "Нажмите «Enter», чтобы продолжить "
 msgid "Press \"enter\" to quit "
 msgstr "Нажмите «Enter», чтобы выйти "
 
-#: src/lib/common.sh:134
+#: src/lib/common.sh:135
 #, sh-format
 msgid ""
 "The ${aur_helper} AUR helper set for AUR packages support in the "
@@ -82,14 +82,14 @@ msgstr ""
 "Помощник AUR ${aur_helper}, указанный для поддержки пакетов AUR в "
 "конфигурационном файле ${name}.conf, не найден\\n"
 
-#: src/lib/common.sh:175
+#: src/lib/common.sh:176
 #, sh-format
 msgid ""
 "A privilege elevation command is required (sudo, sudo-rs, doas or run0)\\n"
 msgstr ""
 "Требуется команда повышения привилегий (sudo, sudo-rs, doas или run0)\\n"
 
-#: src/lib/common.sh:180
+#: src/lib/common.sh:181
 #, sh-format
 msgid ""
 "The ${su_cmd} command set for privilege escalation in the ${name}.conf "
@@ -98,7 +98,7 @@ msgstr ""
 "Команда ${su_cmd}, установленная для повышения привилегий в конфигурационном "
 "файле ${name}.conf, не найдена\\n"
 
-#: src/lib/common.sh:192
+#: src/lib/common.sh:193
 #, sh-format
 msgid ""
 "The ${diff_prog} editor set for visualizing / editing differences of pacnew "
@@ -246,13 +246,6 @@ msgstr ""
 #: src/lib/help.sh:12
 #, sh-format
 msgid ""
-"Before performing the update, it offers to display the latest Arch Linux "
-"news."
-msgstr "Перед обновлением предлагает показать последние новости Arch Linux."
-
-#: src/lib/help.sh:13
-#, sh-format
-msgid ""
 "Post update, it checks for orphan & unused packages, old cached packages, "
 "pacnew & pacsave files, pending kernel update as well as services requiring "
 "a post upgrade restart and, if there are, offers to process them."
@@ -262,12 +255,12 @@ msgstr ""
 "обновлений ядра, а также служб, требующих перезапуска, и предлагает их "
 "обработать."
 
-#: src/lib/help.sh:15
+#: src/lib/help.sh:14
 #, sh-format
 msgid "Options:"
 msgstr "Опции:"
 
-#: src/lib/help.sh:16
+#: src/lib/help.sh:15
 #, sh-format
 msgid ""
 "  -c, --check       Check for available updates, change the systray icon and "
@@ -280,17 +273,17 @@ msgstr ""
 "(если появились новые по сравнению с предыдущей проверкой). Добавьте --"
 "enable, чтобы включить автоматическую проверку."
 
-#: src/lib/help.sh:17
+#: src/lib/help.sh:16
 #, sh-format
 msgid "  -l, --list        Display the list of pending updates"
 msgstr "  -l, --list        Показать список ожидающих обновлений"
 
-#: src/lib/help.sh:18
+#: src/lib/help.sh:17
 #, sh-format
 msgid "  -d, --devel       Include AUR development packages updates"
 msgstr "  -d, --devel       Включить обновления AUR-пакетов разработки"
 
-#: src/lib/help.sh:19
+#: src/lib/help.sh:18
 #, sh-format
 msgid ""
 "  -n, --news [Num]  Display latest Arch news, you can optionally specify the "
@@ -299,18 +292,18 @@ msgstr ""
 "  -n, --news [Число]  Показать последние новости Arch. Можно указать "
 "количество новостей, например --news 10"
 
-#: src/lib/help.sh:20
+#: src/lib/help.sh:19
 #, sh-format
 msgid "  -s, --services    Check for services requiring a post upgrade restart"
 msgstr ""
 "  -s, --services    Проверить службы, требующие перезапуска после обновления"
 
-#: src/lib/help.sh:21
+#: src/lib/help.sh:20
 #, sh-format
 msgid "  -D, --debug       Display debug traces"
 msgstr "  -D, --debug       Показать отладочную информацию"
 
-#: src/lib/help.sh:22
+#: src/lib/help.sh:21
 #, sh-format
 msgid ""
 "  --gen-config      Generate a default / example '${name}.conf' "
@@ -320,7 +313,7 @@ msgstr ""
 "  --gen-config      Создать пример конфигурационного файла «${name}.conf». "
 "Используйте --force для перезаписи существующего файла"
 
-#: src/lib/help.sh:23
+#: src/lib/help.sh:22
 #, sh-format
 msgid ""
 "  --show-config     Display the '${name}.conf' configuration file currently "
@@ -328,21 +321,21 @@ msgid ""
 msgstr ""
 "  --show-config     Показать текущий конфигурационный файл «${name}.conf»"
 
-#: src/lib/help.sh:24
+#: src/lib/help.sh:23
 #, sh-format
 msgid ""
 "  --edit-config     Edit the '${name}.conf' configuration file currently "
 "used (if it exists)"
 msgstr "  --edit-config     Редактировать текущий файл «${name}.conf»"
 
-#: src/lib/help.sh:25
+#: src/lib/help.sh:24
 #, sh-format
 msgid ""
 "  --interval [Val]  Display or set the interval between automated update "
 "checks, as a whole number followed by min, h or d (e.g. '--interval 30min')"
 msgstr ""
 
-#: src/lib/help.sh:26
+#: src/lib/help.sh:25
 #, sh-format
 msgid ""
 "  --tray            Launch the ${_name} systray applet, you can optionally "
@@ -351,22 +344,22 @@ msgstr ""
 "  --tray            Запустить апплет ${_name} в системном трее. Добавьте --"
 "enable, чтобы автоматически запускать его при загрузке"
 
-#: src/lib/help.sh:27
+#: src/lib/help.sh:26
 #, sh-format
 msgid "  -h, --help        Display this help message and exit"
 msgstr "  -h, --help        Показать эту справку и выйти"
 
-#: src/lib/help.sh:28
+#: src/lib/help.sh:27
 #, sh-format
 msgid "  -V, --version     Display version information and exit"
 msgstr "  -V, --version     Показать версию и выйти"
 
-#: src/lib/help.sh:30
+#: src/lib/help.sh:29
 #, sh-format
 msgid "For more information, see the ${name}(1) man page."
 msgstr "Подробнее — в man-странице ${name}(1)."
 
-#: src/lib/help.sh:31
+#: src/lib/help.sh:30
 #, sh-format
 msgid ""
 "Certain options can be enabled, disabled or modified via the ${name}.conf "
@@ -919,3 +912,9 @@ msgstr "Проверить обновления"
 #: src/tray/src/tray.rs:335
 msgid "Exit"
 msgstr "Выход"
+
+#, sh-format
+#~ msgid ""
+#~ "Before performing the update, it offers to display the latest Arch Linux "
+#~ "news."
+#~ msgstr "Перед обновлением предлагает показать последние новости Arch Linux."

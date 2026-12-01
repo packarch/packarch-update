@@ -41,6 +41,10 @@ if [ -f "${config_file}" ]; then
 	# shellcheck disable=SC2034
 	no_alhp_check=$(grep -Eq '^[[:space:]]*NoALHPCheck[[:space:]]*$' "${config_file}" 2> /dev/null && echo "true")
 
+	# Check the "ShowNews" option in packarch-update.conf
+	# shellcheck disable=SC2034
+	news_before_update=$(grep -Eq '^[[:space:]]*ShowNews[[:space:]]*$' "${config_file}" 2> /dev/null && echo "true")
+
 	# Check the "NewsNum" option in packarch-update.conf
 	# shellcheck disable=SC2034
 	news_num=$(grep -E '^[[:space:]]*NewsNum[[:space:]]*=[[:space:]]*[1-9][0-9]*[[:space:]]*$' "${config_file}" 2> /dev/null | awk -F '=' '{print $2}' | tr -d '[:space:]')

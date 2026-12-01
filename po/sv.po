@@ -6,7 +6,7 @@
 # Luna Jernberg <droidbittin@gmail.com>, 2024, 2025, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 5.0.0\n"
+"Project-Id-Version: Packarch-Update 5.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-09-16 23:22+0200\n"
@@ -76,7 +76,7 @@ msgstr "Tryck på \"enter\" för att fortsätta "
 msgid "Press \"enter\" to quit "
 msgstr "Tryck på \"enter\" för att avsluta "
 
-#: src/lib/common.sh:134
+#: src/lib/common.sh:135
 #, sh-format
 msgid ""
 "The ${aur_helper} AUR helper set for AUR packages support in the "
@@ -85,14 +85,14 @@ msgstr ""
 "${aur_helper} Den inställda AUR-hjälparen för stöd för AUR-paket i "
 "konfigurationsfilen ${name}.conf hittades inte\\n"
 
-#: src/lib/common.sh:175
+#: src/lib/common.sh:176
 #, sh-format
 msgid ""
 "A privilege elevation command is required (sudo, sudo-rs, doas or run0)\\n"
 msgstr ""
 "Ett kommando för behörighetshöjning krävs (sudo, sudo-rs, doas eller run0)\\n"
 
-#: src/lib/common.sh:180
+#: src/lib/common.sh:181
 #, sh-format
 msgid ""
 "The ${su_cmd} command set for privilege escalation in the ${name}.conf "
@@ -101,7 +101,7 @@ msgstr ""
 "${su_cmd}-kommandot inställt för privilegieskalering i ${name}.conf-"
 "konfigurationsfilen hittades inte\\n"
 
-#: src/lib/common.sh:192
+#: src/lib/common.sh:193
 #, sh-format
 msgid ""
 "The ${diff_prog} editor set for visualizing / editing differences of pacnew "
@@ -254,15 +254,6 @@ msgstr ""
 #: src/lib/help.sh:12
 #, sh-format
 msgid ""
-"Before performing the update, it offers to display the latest Arch Linux "
-"news."
-msgstr ""
-"Innan uppdateringen utförs, erbjuder den att visa de senaste Arch Linux-"
-"nyheterna."
-
-#: src/lib/help.sh:13
-#, sh-format
-msgid ""
 "Post update, it checks for orphan & unused packages, old cached packages, "
 "pacnew & pacsave files, pending kernel update as well as services requiring "
 "a post upgrade restart and, if there are, offers to process them."
@@ -272,12 +263,12 @@ msgstr ""
 "tjänster som kräver omstart efter uppgraderingen och, om det finns, "
 "erbjudanden om att bearbeta dem."
 
-#: src/lib/help.sh:15
+#: src/lib/help.sh:14
 #, sh-format
 msgid "Options:"
 msgstr "Alternativ:"
 
-#: src/lib/help.sh:16
+#: src/lib/help.sh:15
 #, sh-format
 msgid ""
 "  -c, --check       Check for available updates, change the systray icon and "
@@ -291,17 +282,17 @@ msgstr ""
 "senaste kontrollen). Alternativt lägg valfritt till argumentet '--enable' "
 "för att aktivera automatiska uppdateringskontroller."
 
-#: src/lib/help.sh:17
+#: src/lib/help.sh:16
 #, sh-format
 msgid "  -l, --list        Display the list of pending updates"
 msgstr "  -l, --list        Visa en lista över väntande uppdateringar"
 
-#: src/lib/help.sh:18
+#: src/lib/help.sh:17
 #, sh-format
 msgid "  -d, --devel       Include AUR development packages updates"
 msgstr "  -d, --devel       Inkludera uppdateringar av AUR-utvecklingspaket"
 
-#: src/lib/help.sh:19
+#: src/lib/help.sh:18
 #, sh-format
 msgid ""
 "  -n, --news [Num]  Display latest Arch news, you can optionally specify the "
@@ -310,19 +301,19 @@ msgstr ""
 "  -n, --news [Num]  Visa senaste Arch-nyheterna, du kan valfritt ange "
 "antalet Arch-nyheter som ska visas med '--news [Num]' (t.ex. '--news 10')"
 
-#: src/lib/help.sh:20
+#: src/lib/help.sh:19
 #, sh-format
 msgid "  -s, --services    Check for services requiring a post upgrade restart"
 msgstr ""
 "  -s, --services    Sök efter tjänster som kräver omstart efter "
 "uppgraderingen"
 
-#: src/lib/help.sh:21
+#: src/lib/help.sh:20
 #, sh-format
 msgid "  -D, --debug       Display debug traces"
 msgstr "  -D, --debug       Visa felsökningsspår"
 
-#: src/lib/help.sh:22
+#: src/lib/help.sh:21
 #, sh-format
 msgid ""
 "  --gen-config      Generate a default / example '${name}.conf' "
@@ -333,7 +324,7 @@ msgstr ""
 "update.conf', du kan skicka valfritt argumentet '--force' för att skriva "
 "över alla befintliga konfigurationsfiler för '${name}.conf'"
 
-#: src/lib/help.sh:23
+#: src/lib/help.sh:22
 #, sh-format
 msgid ""
 "  --show-config     Display the '${name}.conf' configuration file currently "
@@ -342,7 +333,7 @@ msgstr ""
 "  --show-config     Visa \"${name}.conf\"-konfigurationsfilen som används "
 "för närvarande (om den finns)"
 
-#: src/lib/help.sh:24
+#: src/lib/help.sh:23
 #, sh-format
 msgid ""
 "  --edit-config     Edit the '${name}.conf' configuration file currently "
@@ -351,14 +342,14 @@ msgstr ""
 "  --edit-config     Redigera \"${name}.conf\"-konfigurationsfilen som "
 "används för närvarande (om den finns)"
 
-#: src/lib/help.sh:25
+#: src/lib/help.sh:24
 #, sh-format
 msgid ""
 "  --interval [Val]  Display or set the interval between automated update "
 "checks, as a whole number followed by min, h or d (e.g. '--interval 30min')"
 msgstr ""
 
-#: src/lib/help.sh:26
+#: src/lib/help.sh:25
 #, sh-format
 msgid ""
 "  --tray            Launch the ${_name} systray applet, you can optionally "
@@ -367,22 +358,22 @@ msgstr ""
 "  --tray            Starta ${_name} systemfält-appleten, du kan valfritt "
 "lägga till argumentet '--enable' för att starta den automatiskt vid uppstart"
 
-#: src/lib/help.sh:27
+#: src/lib/help.sh:26
 #, sh-format
 msgid "  -h, --help        Display this help message and exit"
 msgstr "  -h, --help        Visa detta hjälpmeddelande och avsluta"
 
-#: src/lib/help.sh:28
+#: src/lib/help.sh:27
 #, sh-format
 msgid "  -V, --version     Display version information and exit"
 msgstr "  -V, --version     Visa versionsinformation och avsluta"
 
-#: src/lib/help.sh:30
+#: src/lib/help.sh:29
 #, sh-format
 msgid "For more information, see the ${name}(1) man page."
 msgstr "För mer information, se ${name}(1) man-sidan."
 
-#: src/lib/help.sh:31
+#: src/lib/help.sh:30
 #, sh-format
 msgid ""
 "Certain options can be enabled, disabled or modified via the ${name}.conf "
@@ -946,3 +937,11 @@ msgstr "Sök efter uppdateringar"
 #: src/tray/src/tray.rs:335
 msgid "Exit"
 msgstr "Avsluta"
+
+#, sh-format
+#~ msgid ""
+#~ "Before performing the update, it offers to display the latest Arch Linux "
+#~ "news."
+#~ msgstr ""
+#~ "Innan uppdateringen utförs, erbjuder den att visa de senaste Arch Linux-"
+#~ "nyheterna."

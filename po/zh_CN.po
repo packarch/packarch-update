@@ -7,7 +7,7 @@
 # taotieren <admin@taotieren.com>, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 5.0.0\n"
+"Project-Id-Version: Packarch-Update 5.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-09-29 12:00+0800\n"
@@ -72,27 +72,27 @@ msgstr "按 \"enter\" 继续 "
 msgid "Press \"enter\" to quit "
 msgstr "按 \"enter\" 退出 "
 
-#: src/lib/common.sh:134
+#: src/lib/common.sh:135
 #, sh-format
 msgid ""
 "The ${aur_helper} AUR helper set for AUR packages support in the "
 "${name}.conf configuration file is not found\\n"
 msgstr "在 ${name}.conf 配置文件中设置的 AUR 助手 ${aur_helper} 未找到\\n"
 
-#: src/lib/common.sh:175
+#: src/lib/common.sh:176
 #, sh-format
 msgid ""
 "A privilege elevation command is required (sudo, sudo-rs, doas or run0)\\n"
 msgstr "需要一个提权命令（sudo、sudo-rs、doas 或 run0）\\n"
 
-#: src/lib/common.sh:180
+#: src/lib/common.sh:181
 #, sh-format
 msgid ""
 "The ${su_cmd} command set for privilege escalation in the ${name}.conf "
 "configuration file is not found\\n"
 msgstr "在 ${name}.conf 配置文件中设置的提权命令 ${su_cmd} 未找到\\n"
 
-#: src/lib/common.sh:192
+#: src/lib/common.sh:193
 #, sh-format
 msgid ""
 "The ${diff_prog} editor set for visualizing / editing differences of pacnew "
@@ -236,13 +236,6 @@ msgstr "运行后会显示可更新的软件包列表，并请求用户确认后
 #: src/lib/help.sh:12
 #, sh-format
 msgid ""
-"Before performing the update, it offers to display the latest Arch Linux "
-"news."
-msgstr "在执行更新之前，它会提示显示最新的 Arch Linux 新闻。"
-
-#: src/lib/help.sh:13
-#, sh-format
-msgid ""
 "Post update, it checks for orphan & unused packages, old cached packages, "
 "pacnew & pacsave files, pending kernel update as well as services requiring "
 "a post upgrade restart and, if there are, offers to process them."
@@ -250,12 +243,12 @@ msgstr ""
 "更新完成后，它会检查孤立包 & 未使用的包、旧的缓存包、pacnew & pacsave 文件、"
 "待处理的内核更新，以及升级后需要重启的服务；若存在这些情况，会提供处理选项。"
 
-#: src/lib/help.sh:15
+#: src/lib/help.sh:14
 #, sh-format
 msgid "Options:"
 msgstr "选项："
 
-#: src/lib/help.sh:16
+#: src/lib/help.sh:15
 #, sh-format
 msgid ""
 "  -c, --check       Check for available updates, change the systray icon and "
@@ -267,17 +260,17 @@ msgstr ""
 "桌面通知（相较于上次检查有新的可用更新时）。可附加 '--enable' 参数以启用自动"
 "更新检查。"
 
-#: src/lib/help.sh:17
+#: src/lib/help.sh:16
 #, sh-format
 msgid "  -l, --list        Display the list of pending updates"
 msgstr "  -l, --list        显示待处理的更新列表"
 
-#: src/lib/help.sh:18
+#: src/lib/help.sh:17
 #, sh-format
 msgid "  -d, --devel       Include AUR development packages updates"
 msgstr "  -d, --devel       包含 AUR 开发包的更新"
 
-#: src/lib/help.sh:19
+#: src/lib/help.sh:18
 #, sh-format
 msgid ""
 "  -n, --news [Num]  Display latest Arch news, you can optionally specify the "
@@ -286,17 +279,17 @@ msgstr ""
 "  -n, --news [Num]  显示最新的 Arch 新闻，可通过 '--news [Num]' 选择性指定显"
 "示的新闻条数（例如 '--news 10'）"
 
-#: src/lib/help.sh:20
+#: src/lib/help.sh:19
 #, sh-format
 msgid "  -s, --services    Check for services requiring a post upgrade restart"
 msgstr "  -s, --services    检查升级后需要重启的服务"
 
-#: src/lib/help.sh:21
+#: src/lib/help.sh:20
 #, sh-format
 msgid "  -D, --debug       Display debug traces"
 msgstr "  -D, --debug       显示调试追踪信息"
 
-#: src/lib/help.sh:22
+#: src/lib/help.sh:21
 #, sh-format
 msgid ""
 "  --gen-config      Generate a default / example '${name}.conf' "
@@ -306,28 +299,28 @@ msgstr ""
 "  --gen-config      生成默认 / 示例 '${name}.conf' 配置文件，可选择性传入 '--"
 "force' 参数以覆盖任何已存在的 '${name}.conf' 配置文件"
 
-#: src/lib/help.sh:23
+#: src/lib/help.sh:22
 #, sh-format
 msgid ""
 "  --show-config     Display the '${name}.conf' configuration file currently "
 "used (if it exists)"
 msgstr "  --show-config     显示当前使用的 '${name}.conf' 配置文件（若存在）"
 
-#: src/lib/help.sh:24
+#: src/lib/help.sh:23
 #, sh-format
 msgid ""
 "  --edit-config     Edit the '${name}.conf' configuration file currently "
 "used (if it exists)"
 msgstr "  --edit-config     编辑当前使用的 '${name}.conf' 配置文件（若存在）"
 
-#: src/lib/help.sh:25
+#: src/lib/help.sh:24
 #, sh-format
 msgid ""
 "  --interval [Val]  Display or set the interval between automated update "
 "checks, as a whole number followed by min, h or d (e.g. '--interval 30min')"
 msgstr ""
 
-#: src/lib/help.sh:26
+#: src/lib/help.sh:25
 #, sh-format
 msgid ""
 "  --tray            Launch the ${_name} systray applet, you can optionally "
@@ -336,22 +329,22 @@ msgstr ""
 "  --tray            启动 ${_name} 系统托盘小程序，可选择性附加 '--enable' 参"
 "数以在开机时自动启动"
 
-#: src/lib/help.sh:27
+#: src/lib/help.sh:26
 #, sh-format
 msgid "  -h, --help        Display this help message and exit"
 msgstr "  -h, --help        显示此帮助信息并退出"
 
-#: src/lib/help.sh:28
+#: src/lib/help.sh:27
 #, sh-format
 msgid "  -V, --version     Display version information and exit"
 msgstr "  -V, --version     显示版本信息并退出"
 
-#: src/lib/help.sh:30
+#: src/lib/help.sh:29
 #, sh-format
 msgid "For more information, see the ${name}(1) man page."
 msgstr "更多信息，请参阅 ${name}(1) 手册页。"
 
-#: src/lib/help.sh:31
+#: src/lib/help.sh:30
 #, sh-format
 msgid ""
 "Certain options can be enabled, disabled or modified via the ${name}.conf "
@@ -887,3 +880,9 @@ msgstr "检查更新"
 #: src/tray/src/tray.rs:335
 msgid "Exit"
 msgstr "退出"
+
+#, sh-format
+#~ msgid ""
+#~ "Before performing the update, it offers to display the latest Arch Linux "
+#~ "news."
+#~ msgstr "在执行更新之前，它会提示显示最新的 Arch Linux 新闻。"

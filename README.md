@@ -25,7 +25,7 @@ Packarch-Update is designed to follow usual system maintenance steps, as [descri
 Features:
 
 - Automatic check and listing of available updates.
-- Check for recent Arch Linux news (and offers to display them if there are).
+- Optional check for recent Arch Linux news before updating (`ShowNews` option, disabled by default) and `--news` to display them.
 - Check for orphan packages (and offers to remove them if there are).
 - Check for old & uninstalled packages in cache (and offers to remove them if there are).
 - Check for pacnew & pacsave files (and offers to process them if there are).
@@ -171,12 +171,12 @@ When the systray icon is left-clicked, `packarch-update` is run in a terminal wi
 
 ![run](https://github.com/user-attachments/assets/874e4f9e-4498-41bf-b257-1e5ecb782377)
 
-If at least one Arch Linux news has been published since the last run, `Packarch-Update` will offer you to read the latest Arch Linux news directly from the terminal window.  
+With the `ShowNews` option (disabled by default), if at least one Arch Linux news has been published since the last run, `Packarch-Update` will offer you to read the latest Arch Linux news directly from the terminal window.  
 The news published since the last run are tagged as `[NEW]`:
 
 ![news](https://github.com/user-attachments/assets/42472294-ce87-4d86-87fc-3adb0f6f3e9e)
 
-If no news has been published since the last run, `Packarch-Update` directly asks for your confirmation to proceed with update.
+Without this option, or if no news has been published since the last run, `Packarch-Update` directly asks for your confirmation to proceed with update.
 
 From there, just let `Packarch-Update` guide you through the various steps required for a complete and proper update of your system! :smile:
 

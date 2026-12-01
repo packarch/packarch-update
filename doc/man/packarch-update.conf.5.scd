@@ -1,4 +1,4 @@
-packarch-update.conf(5) ["Packarch-Update 5.0.0" ["Packarch-Update Manual"]]
+packarch-update.conf(5) ["Packarch-Update 5.0.1" ["Packarch-Update Manual"]]
 
 # NAME
 
@@ -40,8 +40,11 @@ Options are case sensitive, so capital letters have to be respected.
 *NoALHPCheck*
 	Disable checking for ALHP build queue or outdated mirrors.
 
+*ShowNews*
+	Look for recent Arch Linux news before updating and offer to read them. Disabled by default on Packarch (the news can still be displayed with the `-n / --news` option, see the *packarch-update*(1) man page).
+
 *NewsNum=[Num]*
-	Number of Arch news to display before updating and with the `-n / --news` option (see the *packarch-update*(1) man page for more details). Defaults to 5.
+	Number of Arch news to display before updating (with the `ShowNews` option) and with the `-n / --news` option (see the *packarch-update*(1) man page for more details). Defaults to 5.
 
 *NewsTimeout=[Num]*
 	Timeout threshold for the Arch news check requests. The value is expressed in seconds and has to be an integer. Setting this option to "0" results in no timeout (no time limit for requests to complete). Defaults to 10.

@@ -1,4 +1,4 @@
-packarch-update(1) ["Packarch-Update 5.0.0" ["Packarch-Update Manual"]]
+packarch-update(1) ["Packarch-Update 5.0.1" ["Packarch-Update Manual"]]
 
 # NAME
 
@@ -18,7 +18,7 @@ Packarch-Update is designed to follow usual system maintenance steps, as describ
 Features:
 
 - Automatic check and listing of available updates.
-- Check for recent Arch Linux news (and offers to display them if there are).
+- Optional check for recent Arch Linux news before updating (`ShowNews` option, disabled by default) and `--news` to display them.
 - Check for orphan packages (and offers to remove them if there are).
 - Check for old & uninstalled packages in cache (and offers to remove them if there are).
 - Check for pacnew & pacsave files (and offers to process them if there are).
