@@ -1,4 +1,4 @@
-packarch-update.conf(5) ["Packarch-Update 4.5.1" ["Packarch-Update Manual"]]
+packarch-update.conf(5) ["Packarch-Update 5.0.0" ["Packarch-Update Manual"]]
 
 # NAME
 
@@ -50,7 +50,7 @@ Options are case sensitive, so capital letters have to be respected.
 	Timeout threshold for the packages updates check requests (including AUR and Flatpak packages). The value is expressed in seconds and has to be an integer. Setting this option to "0" results in no timeout (no time limit for requests to complete). Defaults to 30.
 
 *AURHelper=[AUR Helper]*
-	AUR helper to be used for AUR packages support. Valid values are `paru`, `yay` or `pikaur`. If this option is not set, Packarch-Update will use the first AUR helper available in the following order: `paru` then `yay` then `pikaur` (in case none of them is installed, Packarch-Update will not take AUR packages into account).
+	AUR helper to be used for AUR packages support. Valid values are `paru`, `yay` or `pikaur`. If this option is not set, Packarch-Update will use the first AUR helper available in the following order: `yay` then `paru` then `pikaur` (in case none of them is installed, Packarch-Update will not take AUR packages into account).
 
 *PrivilegeElevationCommand=[Cmd]*
 	Command to be used for privilege elevation. Valid values are `sudo`, `sudo-rs`, `doas` or `run0`. If this option is not set, Packarch-Update will use the first command available in the following order: `sudo`, `sudo-rs`, `doas` then `run0`.
@@ -70,11 +70,14 @@ Options are case sensitive, so capital letters have to be respected.
 *TrayUpdatesPerPage=[Num]*
 	Number of updates to show per page in the systray applet sub-menus. Setting this option to "0" disables the pagination completely (show the entire updates list in a single page). Defaults to 0. Note that the systray applet must be restarted for any change made to this option to take effect.
 
+*CheckInterval=[Interval]*
+	Interval between two automated update checks (see the `-c / --check` option in the *packarch-update*(1) man page). The value is a whole number followed by a unit: `min` for minutes, `h` for hours or `d` for days (for instance `10min`, `2h` or `1d`). Defaults to "10min". It can also be set from the "Check frequency" sub-menu of the systray applet or with `packarch-update --interval [Val]`. The change is applied right away when it is set from the systray applet, with `--interval` or with `packarch-update --edit-config`, otherwise at the next update check.
+
 *TrayIconStyle=[Style / Color]*
-	Style to be used for the systray applet icon. Valid values are the available style / color variants for the icon set, listed in https://github.com/Antiz96/arch-update/blob/main/res/icons/README.md. Defaults to "blue". Note that the systray applet must be refreshed for any change made to this option to take effect (which can be done by running a check for update or simply running `packarch-update`).
+	Style to be used for the systray applet icon. Valid values are `yellow` (Packarch's pacman), `blue`, `light` and `dark` (see https://github.com/packarch/packarch-update/blob/main/res/icons/README.md). Defaults to "yellow". Note that the systray applet must be refreshed for any change made to this option to take effect (which can be done by running a check for update or simply running `packarch-update`).
 
 *ColorblindMode*
-	Change systray applet icon update variants to a colorblind-friendly yellow. Note that the systray applet must be refreshed after enabling or disabling this option for the change to take effect (which can be done by running a check for update or simply running `packarch-update`).
+	Change systray applet icon update variants to a colorblind-friendly color (amber, or blue for the yellow style). Note that the systray applet must be refreshed after enabling or disabling this option for the change to take effect (which can be done by running a check for update or simply running `packarch-update`).
 
 # SEE ALSO
 

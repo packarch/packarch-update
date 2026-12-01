@@ -10,6 +10,7 @@ _packarch-update() {
 	       --gen-config
 	       --show-config
 	       --edit-config
+	       --interval
 	       --tray
 	       -h --help
 	       -V --version')

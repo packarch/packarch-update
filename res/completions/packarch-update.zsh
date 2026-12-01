@@ -11,6 +11,7 @@ opts=(
     --gen-config'[Generate a default / example configuration file]'
     --show-config'[Display the current configuration file]'
     --edit-config'[Edit the current configuration file]'
+    --interval'[Display or set the interval between automated update checks]:interval:(10min 30min 1h 6h 1d)'
     --tray'[Launch the Packarch-Update systray applet]'
     {-h,--help}'[Display the help message]'
     {-V,--version}'[Display version information]'

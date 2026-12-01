@@ -7,7 +7,7 @@
 # General variables
 name="packarch-update"
 _name="Packarch-Update"
-version="4.5.1"
+version="5.0.0"
 option="${1}"
 
 # Define the directory containing libraries
@@ -121,6 +121,11 @@ case "${option}" in
 		# Source the "edit-config" library which edits the current "packarch-update.conf" configuration file
 		# shellcheck source=src/lib/edit-config.sh
 		source "${libdir}/edit-config.sh"
+	;;
+	--interval)
+		# Source the "set_interval" library which displays or sets the interval between automated update checks
+		# shellcheck source=src/lib/set_interval.sh
+		source "${libdir}/set_interval.sh"
 	;;
 	--tray)
 		# Source the "tray" library which starts the Packarch-Update systray applet

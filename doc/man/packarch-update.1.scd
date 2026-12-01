@@ -1,4 +1,4 @@
-packarch-update(1) ["Packarch-Update 4.5.1" ["Packarch-Update Manual"]]
+packarch-update(1) ["Packarch-Update 5.0.0" ["Packarch-Update Manual"]]
 
 # NAME
 
@@ -29,7 +29,7 @@ Features:
 
 Optional support for:
 
-- AUR packages (via `paru`, `yay` or `pikaur`).
+- AUR packages (via `yay`, `paru` or `pikaur`).
 - Flatpak packages (via `flatpak`).
 - Desktop notifications (via `libnotify`).
 - Check for ALHP build queue or outdated mirrors (via `alhp-utils`).
@@ -67,6 +67,9 @@ If no option is passed, launch the relevant series of functions to perform a com
 
 *--edit-config*
 	Edit the `packarch-update.conf` configuration file (if it exists).
+
+*--interval* [Val]
+	Display the interval between automated update checks or, if a value is given, set it (`CheckInterval` option of the *packarch-update.conf*(5) configuration file, which is generated if needed) and apply it right away. The value is a whole number followed by `min`, `h` or `d` (e.g. `--interval 30min`).
 
 *--tray*
 	Start the Packarch-Update systray applet.
@@ -118,32 +121,23 @@ To enable automated and periodic checks for available updates, run the following
 packarch-update --check --enable
 ```
 
-By default, a check is performed *at boot and then once every 6 hours*. The check cycle can be customized, see the *"Modify the check cycle"* chapter in the *"TIPS & TRICKS AND TROUBLESHOOTING"* section below.
+By default, a check is performed *at boot and then once every 10 minutes*. The check cycle can be customized, see the *"Modify the check cycle"* chapter in the *"TIPS & TRICKS AND TROUBLESHOOTING"* section below.
 
 # TIPS & TRICKS AND TROUBLESHOOTING
 
 ## Modify the check cycle
 
-If you enabled the automated update checks, a check for available updates is automatically launched at boot and then once each 6 hours.
+If you enabled the automated update checks, a check for available updates is automatically launched at boot and then once every 10 minutes.
 
-If you want to customize the check cycle, run `systemctl --user edit --full packarch-update.timer` and modify the `OnUnitActiveSec` value to your liking.
-
-For instance, if you want `Packarch-Update` to check for new updates every 4 hours instead:
+To change this interval, pick a value in the "Check frequency" sub-menu of the systray applet, run `packarch-update --interval [Val]` or set the `CheckInterval` option in the *packarch-update.conf*(5) configuration file. For instance, to check for new updates every 4 hours instead:
 
 ```
-[...]
-[Timer]
-OnStartupSec=2min
-RandomizedDelaySec=4h
-OnUnitActiveSec=1h
-[...]
+CheckInterval=4h
 ```
 
-Time units are `s` for seconds, `m` for minutes, `h` for hours, `d` for days...
+Valid units are `min` for minutes, `h` for hours and `d` for days.
 
-See <https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Parsing%20Time%20Spans> for more details.
-
-In case you want `Packarch-Update` to check for new updates only once at boot, you can simply delete the `OnUnitActiveSec` line completely.
+Packarch-Update applies the option through a systemd drop-in (`$XDG_CONFIG_HOME/systemd/user/packarch-update.timer.d/check-interval.conf`), right away when it is set from the systray applet, with `--interval` or with `packarch-update --edit-config`, otherwise at the next update check.
 
 ## Run Packarch-Update in a specific terminal emulator
 

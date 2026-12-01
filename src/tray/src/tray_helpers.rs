@@ -276,3 +276,40 @@ fn format_time(time: Duration) -> Option<String> {
         Some(parts.join(" "))
     }
 }
+
+// Helper to get the interval between automated update checks ("CheckInterval" option of the
+// configuration file, "10min" by default, same validation as src/lib/config.sh)
+pub fn get_check_interval() -> String {
+    let default = String::from("10min");
+    let config_dir = match env::var("XDG_CONFIG_HOME") {
+        Ok(dir) if !dir.is_empty() => PathBuf::from(dir),
+        _ => match env::var("HOME") {
+            Ok(home) => PathBuf::from(home).join(".config"),
+            Err(_) => return default,
+        },
+    };
+    let Ok(config) =
+        std::fs::read_to_string(config_dir.join("packarch-update/packarch-update.conf"))
+    else {
+        return default;
+    };
+
+    for line in config.lines() {
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        if key.trim() != "CheckInterval" {
+            continue;
+        }
+        let value = value.trim();
+        let unit_start = value.find(|c: char| !c.is_ascii_digit()).unwrap_or(value.len());
+        let (number, unit) = value.split_at(unit_start);
+        if !number.is_empty()
+            && !number.starts_with('0')
+            && matches!(unit, "min" | "h" | "d")
+        {
+            return value.to_string();
+        }
+    }
+    default
+}

@@ -13,4 +13,11 @@ else
 		error_msg "$(eval_gettext "Unable to determine the editor to use\nThe \"EDITOR\" environment variable is not set and \"nano\" (fallback option) is not installed")"
 		exit 13
 	fi
+
+	# Re-read the configuration file and apply the "CheckInterval" option right away
+	unset check_interval
+	# shellcheck source=src/lib/config.sh
+	source "${libdir}/config.sh"
+	# shellcheck source=src/lib/check_interval.sh
+	source "${libdir}/check_interval.sh"
 fi

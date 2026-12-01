@@ -119,12 +119,13 @@ check_aur_helper() {
 	if [ -z "${no_aur}" ]; then
 		# shellcheck disable=SC2034
 		if [ -z "${aur_helper}" ]; then
-			if command -v paru > /dev/null; then
-				# shellcheck disable=SC2034
-				aur_helper="paru"
-			elif command -v yay > /dev/null; then
+			# yay comes first on Packarch: declining its review menus does not abort the update (unlike paru)
+			if command -v yay > /dev/null; then
 				# shellcheck disable=SC2034
 				aur_helper="yay"
+			elif command -v paru > /dev/null; then
+				# shellcheck disable=SC2034
+				aur_helper="paru"
 			elif command -v pikaur > /dev/null; then
 				# shellcheck disable=SC2034
 				aur_helper="pikaur"
@@ -206,13 +207,13 @@ check_diff_prog () {
 # Definition of the icon_up-to-date function: Change tray icon to "up to date"
 icon_up-to-date() {
 	# shellcheck disable=SC2154
-	echo "packarch-update-${tray_icon_style}" > "${statedir}/tray_icon"
+	echo "${name}-${tray_icon_style}" > "${statedir}/tray_icon"
 }
 
 # Definition of the icon_updates-available function: Change tray icon to "updates available"
 icon_updates-available() {
 	# shellcheck disable=SC2154
-	echo "packarch-update_updates-available-${tray_icon_style}${colorblind_mode}" > "${statedir}/tray_icon"
+	echo "${name}_updates-available-${tray_icon_style}${colorblind_mode}" > "${statedir}/tray_icon"
 }
 
 # Definition of commands to always run on exit (e.g. cleanup of files / dirs which have no purpose being kept)

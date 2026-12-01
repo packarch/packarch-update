@@ -4,6 +4,10 @@
 # https://github.com/Antiz96/arch-update
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+# Apply the "CheckInterval" option to the timer of the automated update checks
+# shellcheck source=src/lib/check_interval.sh
+source "${libdir}/check_interval.sh"
+
 # shellcheck disable=SC2154
 if [ "${2}" == "--enable" ]; then
 	systemctl --user enable --now "${name}.timer"

@@ -13,6 +13,7 @@ use std::fs;
 use std::future;
 use std::path::PathBuf;
 use std::process::{self, Command};
+use std::time::{Duration, Instant};
 
 use crate::tray_helpers;
 use crate::updates_statefiles;
@@ -21,6 +22,22 @@ pub struct PackarchUpdateTray {
     icon_statefile: PathBuf,
     updates_statefile_type: updates_statefiles::UpdatesStateFiles,
     desktop_file: PathBuf,
+    // Interval just chosen from the menu, shown until the configuration file reflects it
+    pending_interval: Option<(String, Instant)>,
+}
+
+// Intervals offered in the "Check frequency" sub-menu (value of the "CheckInterval" option)
+const CHECK_INTERVALS: [&str; 5] = ["10min", "30min", "1h", "6h", "1d"];
+
+fn check_interval_label(interval: &str) -> String {
+    match interval {
+        "10min" => gettext("Every 10 minutes"),
+        "30min" => gettext("Every 30 minutes"),
+        "1h" => gettext("Every hour"),
+        "6h" => gettext("Every 6 hours"),
+        "1d" => gettext("Every day"),
+        other => gettext("Custom ({interval})").replace("{interval}", other),
+    }
 }
 
 // Systray Applet implementation
@@ -241,6 +258,55 @@ impl ksni::Tray for PackarchUpdateTray {
             warn!("Failed to determine next Packarch-Update check time");
         }
 
+        // Add the "Check frequency" sub-menu (sets the "CheckInterval" option via "packarch-update --interval")
+        let current_interval = match &self.pending_interval {
+            Some((interval, since)) if since.elapsed() < Duration::from_secs(10) => interval.clone(),
+            _ => tray_helpers::get_check_interval(),
+        };
+        let mut intervals: Vec<String> = CHECK_INTERVALS.iter().map(|i| i.to_string()).collect();
+        if !intervals.contains(&current_interval) {
+            intervals.push(current_interval.clone());
+        }
+        let selected = intervals
+            .iter()
+            .position(|i| *i == current_interval)
+            .unwrap_or(0);
+        let options = intervals
+            .iter()
+            .map(|interval| RadioItem {
+                label: check_interval_label(interval),
+                ..Default::default()
+            })
+            .collect();
+
+        menu.push(
+            SubMenu {
+                label: gettext("Check frequency"),
+                submenu: vec![
+                    RadioGroup {
+                        selected,
+                        select: Box::new(move |this: &mut Self, index| {
+                            let Some(interval) = intervals.get(index).cloned() else {
+                                return;
+                            };
+                            match Command::new("packarch-update")
+                                .args(["--interval", &interval])
+                                .spawn()
+                            {
+                                Ok(_) => info!("Check interval set to {interval}"),
+                                Err(error) => error!("Failed to set the check interval: {error}"),
+                            }
+                            this.pending_interval = Some((interval, Instant::now()));
+                        }),
+                        options,
+                    }
+                    .into(),
+                ],
+                ..Default::default()
+            }
+            .into(),
+        );
+
         // Add a menu group containing a separator and the "Run Packarch-Update", "Check for updates" & "Exit" buttons
         let desktop_file = self.desktop_file.clone();
 
@@ -292,6 +358,7 @@ pub async fn run(
         icon_statefile,
         updates_statefile_type,
         desktop_file,
+        pending_interval: None,
     };
 
     // Start the systray applet

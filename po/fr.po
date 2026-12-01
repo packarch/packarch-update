@@ -6,7 +6,7 @@
 # Robin Candau <robincandau@mailbox.org>, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 4.5.1\n"
+"Project-Id-Version: Packarch-Update 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-03-25 09:30+0100\n"
@@ -19,7 +19,7 @@ msgstr ""
 #: src/lib/alhp_check.sh:14
 #, sh-format
 msgid "Your primary ALHP mirror is out of date!\\n"
-msgstr "Votre mirroir primaire ALHP n'est pas à jour !\\n"
+msgstr "Votre miroir primaire ALHP n'est pas à jour !\\n"
 
 #: src/lib/alhp_check.sh:20
 #, sh-format
@@ -29,12 +29,12 @@ msgstr "Les paquets suivants ont toujours des compilations ALHP en cours :"
 #: src/lib/alhp_check.sh:23
 #, sh-format
 msgid "Error during ALHP check:"
-msgstr "Erreur lors du check ALHP :"
+msgstr "Erreur lors de la vérification ALHP :"
 
-#: src/lib/check.sh:10
+#: src/lib/check.sh:14
 #, sh-format
 msgid "Automated update checks have been enabled"
-msgstr "La vérification automatisée des mises à jours a été activée"
+msgstr "La vérification automatisée des mises à jour a été activée"
 
 #: src/lib/check_updates.sh:17
 #, sh-format
@@ -83,7 +83,7 @@ msgid ""
 "The ${aur_helper} AUR helper set for AUR packages support in the "
 "${name}.conf configuration file is not found\\n"
 msgstr ""
-"Le AUR helper ${aur_helper} défini pour le support des paquets AUR dans le "
+"L'assistant AUR ${aur_helper} défini pour le support des paquets AUR dans le "
 "fichier de configuration ${name}.conf n'est pas disponible\\n"
 
 #: src/lib/common.sh:175
@@ -128,7 +128,7 @@ msgid ""
 "Unable to determine the editor to use\\nThe \"EDITOR\" environment variable "
 "is not set and \"nano\" (fallback option) is not installed"
 msgstr ""
-"Impossible de déterminer l'éditeur à utiliser\\n La variable d'environnement "
+"Impossible de déterminer l'éditeur à utiliser\\nLa variable d'environnement "
 "\"EDITOR\" n'est pas paramétrée et \"nano\" (option de secours) n'est pas "
 "installé"
 
@@ -199,7 +199,7 @@ msgstr "Aucun paquet Flatpak inutilisé n'a été trouvé\\n"
 #: src/lib/full_upgrade.sh:14
 #, sh-format
 msgid "There's already a running instance of ${_name}\\n"
-msgstr "Il y a déjà une instance d'${_name} en cours d'exécution\\n"
+msgstr "Il y a déjà une instance de ${_name} en cours d'exécution\\n"
 
 #: src/lib/full_upgrade.sh:15
 #, sh-format
@@ -214,7 +214,7 @@ msgstr "L'exécution a été abandonnée\\n"
 #: src/lib/gen-config.sh:19
 #, sh-format
 msgid "Example configuration file not found"
-msgstr "Fichier de configuration exemple non trouvé"
+msgstr "Fichier de configuration d'exemple introuvable"
 
 #: src/lib/gen-config.sh:25
 #, sh-format
@@ -236,7 +236,7 @@ msgid ""
 "An interactive update notifier & applier for Arch Linux that assists you "
 "with important pre / post update tasks."
 msgstr ""
-"Un notificateur & applicateur de mises à jour interactif pour Arch Linux qui "
+"Un outil interactif qui signale et applique les mises à jour de Packarch, et "
 "vous assiste dans les tâches importantes d'avant / après mise à jour."
 
 #: src/lib/help.sh:10
@@ -259,8 +259,8 @@ msgid ""
 "Before performing the update, it offers to display the latest Arch Linux "
 "news."
 msgstr ""
-"Avant d'effectuer la mise à jour, elle propose d'afficher les dernières news "
-"d'Arch Linux."
+"Avant d'effectuer la mise à jour, elle propose d'afficher les dernières "
+"actualités d'Arch Linux."
 
 #: src/lib/help.sh:13
 #, sh-format
@@ -272,7 +272,7 @@ msgstr ""
 "Après la mise à jour, elle vérifie la présence de paquets orphelins & "
 "inutilisés, d'anciens paquets mis en cache, de fichiers pacnew & pacsave, "
 "les mises à jour du noyau en attente, ainsi que les services nécessitant un "
-"redémarrage d'après mise à jour et, s'il y en a, propose de les traiter."
+"redémarrage après mise à jour et, s'il y en a, propose de les traiter."
 
 #: src/lib/help.sh:15
 #, sh-format
@@ -287,16 +287,17 @@ msgid ""
 "there are new available updates compared to the last check). Optionally add "
 "the '--enable' argument to enable automated update checks."
 msgstr ""
-"  -c, --check       Vérifier les mises à jour disponibles, change l'icône du "
-"systray et envoie une notification de bureau contenant le nombre de mises à "
-"jour disponibles (s'il y a des nouvelles mises à jour depuis le dernier "
-"check). Vous pouvez optionnellement ajouter l'argument '--enable' pour "
-"activer la vérification automatisée des mises à jours."
+"  -c, --check       Vérifier les mises à jour disponibles, changer l'icône "
+"de la zone de notification et envoyer une notification de bureau contenant "
+"le nombre de mises à jour disponibles (s'il y a de nouvelles mises à jour "
+"depuis la dernière vérification). Vous pouvez optionnellement ajouter "
+"l'argument '--enable' pour activer la vérification automatisée des mises à "
+"jour."
 
 #: src/lib/help.sh:17
 #, sh-format
 msgid "  -l, --list        Display the list of pending updates"
-msgstr "  -l, --list        Afficher les mises à jours en attente"
+msgstr "  -l, --list        Afficher les mises à jour en attente"
 
 #: src/lib/help.sh:18
 #, sh-format
@@ -310,9 +311,9 @@ msgid ""
 "  -n, --news [Num]  Display latest Arch news, you can optionally specify the "
 "number of Arch news to display with '--news [Num]' (e.g. '--news 10')"
 msgstr ""
-"  -n, --news [Num]  Afficher les dernières Arch news, vous pouvez "
-"optionnellement spécifier le nombre de Arch news à afficher avec '--news "
-"[Num]' (e.g. '--news 10')"
+"  -n, --news [Num]  Afficher les dernières actualités d'Arch Linux, vous "
+"pouvez optionnellement spécifier le nombre d'actualités à afficher avec '--"
+"news [Num]' (par exemple '--news 10')"
 
 #: src/lib/help.sh:20
 #, sh-format
@@ -352,35 +353,45 @@ msgid ""
 "  --edit-config     Edit the '${name}.conf' configuration file currently "
 "used (if it exists)"
 msgstr ""
-"  --edit-config     Editer le fichier de configuration '${name}.conf' "
+"  --edit-config     Modifier le fichier de configuration '${name}.conf' "
 "actuellement utilisé (s'il existe)"
 
 #: src/lib/help.sh:25
 #, sh-format
 msgid ""
+"  --interval [Val]  Display or set the interval between automated update "
+"checks, as a whole number followed by min, h or d (e.g. '--interval 30min')"
+msgstr ""
+"  --interval [Val]  Afficher ou régler l'intervalle entre les vérifications "
+"automatiques des mises à jour, sous la forme d'un nombre entier suivi de min "
+"(minutes), h (heures) ou d (jours) (par exemple '--interval 30min')"
+
+#: src/lib/help.sh:26
+#, sh-format
+msgid ""
 "  --tray            Launch the ${_name} systray applet, you can optionally "
 "add the '--enable' argument to start it automatically at boot"
 msgstr ""
-"  --tray            Lancer l'applet systray d'${_name}, vous pouvez "
-"optionnellement ajouter l'argument '--enable' pour la démarrer "
-"automatiquement au démarrage du système"
+"  --tray            Lancer l'applet de ${_name} dans la zone de "
+"notification, vous pouvez optionnellement ajouter l'argument '--enable' pour "
+"la lancer automatiquement au démarrage du système"
 
-#: src/lib/help.sh:26
+#: src/lib/help.sh:27
 #, sh-format
 msgid "  -h, --help        Display this help message and exit"
 msgstr "  -h, --help        Afficher ce message d'aide et quitter"
 
-#: src/lib/help.sh:27
+#: src/lib/help.sh:28
 #, sh-format
 msgid "  -V, --version     Display version information and exit"
 msgstr "  -V, --version     Afficher les informations de version et quitter"
 
-#: src/lib/help.sh:29
+#: src/lib/help.sh:30
 #, sh-format
 msgid "For more information, see the ${name}(1) man page."
 msgstr "Pour plus d'informations, consultez la page de manuel ${name}(1)."
 
-#: src/lib/help.sh:30
+#: src/lib/help.sh:31
 #, sh-format
 msgid ""
 "Certain options can be enabled, disabled or modified via the ${name}.conf "
@@ -433,8 +444,8 @@ msgid ""
 "The reboot hasn't been performed\\nPlease, consider rebooting to finalize "
 "the pending kernel update\\n"
 msgstr ""
-"Le redémarrage n'a pas été effectué\\nVeuillez considérer redémarrer votre "
-"système pour finaliser la mise à jour du noyau en attente\\n"
+"Le redémarrage n'a pas été effectué\\nPensez à redémarrer votre système pour "
+"finaliser la mise à jour du noyau en attente\\n"
 
 #: src/lib/kernel_reboot.sh:42
 #, sh-format
@@ -444,7 +455,7 @@ msgstr "Aucune mise à jour du noyau en attente n'a été trouvée\\n"
 #: src/lib/list_news.sh:7
 #, sh-format
 msgid "Looking for recent Arch News..."
-msgstr "Recherche des Arch News récentes..."
+msgstr "Recherche des actualités récentes d'Arch Linux..."
 
 #: src/lib/list_news.sh:13
 #, sh-format
@@ -453,20 +464,20 @@ msgid ""
 "\\nPlease, look for any recent news at https://archlinux.org before updating "
 "your system"
 msgstr ""
-"Impossible de récupérer les Arch News récentes (réponse HTTP en erreur ou "
-"délai d'attente de la demande dépassé)\\nVeuillez consultez les dernières "
-"news à l'adresse suivante avant de mettre à jour votre système : https://"
-"archlinux.org"
+"Impossible de récupérer les actualités récentes d'Arch Linux (réponse HTTP "
+"en erreur ou délai d'attente de la demande dépassé)\\nVeuillez consulter les "
+"dernières actualités à l'adresse suivante avant de mettre à jour votre "
+"système : https://archlinux.org"
 
 #: src/lib/list_news.sh:23
 #, sh-format
 msgid "No recent Arch News found"
-msgstr "Aucune Arch News récente trouvée"
+msgstr "Aucune actualité récente d'Arch Linux"
 
 #: src/lib/list_news.sh:37
 #, sh-format
 msgid "Arch News:"
-msgstr "Arch News :"
+msgstr "Actualités d'Arch Linux :"
 
 #: src/lib/list_news.sh:42
 #, sh-format
@@ -479,8 +490,8 @@ msgid ""
 "Select the news to read (e.g. 1 3 5), select 0 to read them all or press "
 "\"enter\" to quit:"
 msgstr ""
-"Sélectionnez les news à lire (par exemple: 1 3 5), sélectionnez 0 pour "
-"toutes les lire ou appuyez sur \"entrée\" pour quitter :"
+"Sélectionnez les actualités à lire (par exemple : 1 3 5), sélectionnez 0 "
+"pour toutes les lire ou appuyez sur \"entrée\" pour quitter :"
 
 #: src/lib/list_news.sh:57
 #, sh-format
@@ -488,8 +499,9 @@ msgid ""
 "Select the news to read (e.g. 1 3 5), select 0 to read them all or press "
 "\"enter\" to proceed with update:"
 msgstr ""
-"Sélectionnez les news à lire (par exemple: 1 3 5), sélectionnez 0 pour "
-"toutes les lire ou appuyez sur \"entrée\" pour procéder à la mise à jour :"
+"Sélectionnez les actualités à lire (par exemple : 1 3 5), sélectionnez 0 "
+"pour toutes les lire ou appuyez sur \"entrée\" pour procéder à la mise à "
+"jour :"
 
 #: src/lib/list_news.sh:85 src/lib/restart_services.sh:39
 #, sh-format
@@ -503,8 +515,8 @@ msgid ""
 "timeout)\\nPlease, read the selected Arch News at ${news_url} before "
 "updating your system"
 msgstr ""
-"Impossible de récupérer la news sélectionnée (réponse HTTP en erreur ou "
-"délai d'attente de la demande dépassé)\\nVeuillez consultez la news "
+"Impossible de récupérer l'actualité sélectionnée (réponse HTTP en erreur ou "
+"délai d'attente de la demande dépassé)\\nVeuillez consulter l'actualité "
 "sélectionnée à l'adresse suivante avant de mettre à jour votre système : "
 "${news_url}"
 
@@ -564,17 +576,16 @@ msgid "The update has been aborted\\n"
 msgstr "La mise à jour a été abandonnée\\n"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
-#: src/tray/src/tray.rs:76 src/tray/src/tray.rs:125
+#: src/tray/src/tray.rs:93 src/tray/src/tray.rs:142
 #, sh-format
 msgid "1 update available"
 msgstr "1 mise à jour disponible"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
 #: src/lib/notification.sh:23 src/lib/notification.sh:25
-#: src/tray/src/tray.rs:250
 #, sh-format
-msgid "Run Packarch-Update"
-msgstr "Lancer Packarch-Update"
+msgid "Run ${_name}"
+msgstr "Lancer ${_name}"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
 #: src/lib/notification.sh:23 src/lib/notification.sh:25
@@ -590,7 +601,7 @@ msgstr "${update_number} mises à jour disponibles"
 #: src/lib/notification.sh:41
 #, sh-format
 msgid "${_name} desktop file not found"
-msgstr "Le fichier ${_name} desktop n'a pas été trouvé"
+msgstr "Le fichier .desktop de ${_name} est introuvable"
 
 #: src/lib/orphan_packages.sh:10
 #, sh-format
@@ -702,8 +713,8 @@ msgid ""
 "The pacnew file(s) processing hasn't been applied\\nPlease, consider "
 "processing them promptly\\n"
 msgstr ""
-"Le traitement des fichiers pacnew n'a pas été appliqué\\nVeuillez considérer "
-"les traiter promptement\\n"
+"Le traitement des fichiers pacnew n'a pas été appliqué\\nPensez à les "
+"traiter rapidement\\n"
 
 #: src/lib/pacnew_files.sh:41
 #, sh-format
@@ -730,7 +741,7 @@ msgid ""
 "Select the service(s) to restart (e.g. 1 3 5), select 0 to restart them all "
 "or press \"enter\" to continue without restarting the service(s):"
 msgstr ""
-"Sélectionnez le(s) service(s) à redémarrer (par exemple: 1 3 5); "
+"Sélectionnez le(s) service(s) à redémarrer (par exemple : 1 3 5), "
 "sélectionnez 0 pour tous les redémarrer ou appuyez sur \"entrée\" pour "
 "continuer sans redémarrer le(s) service(s) :"
 
@@ -745,7 +756,7 @@ msgid ""
 "An error has occurred during the service(s) restart\\nPlease, verify the "
 "above service(s) status\\n"
 msgstr ""
-"Une erreur est survenue pendant le redémarrage du/des service(s)\\n Veuillez "
+"Une erreur est survenue pendant le redémarrage du/des service(s)\\nVeuillez "
 "vérifier le statut des services ci-dessus\\n"
 
 #: src/lib/restart_services.sh:64
@@ -766,9 +777,9 @@ msgid ""
 "The service(s) restart hasn't been performed\\nPlease, consider restarting "
 "services that have been updated to fully apply the upgrade\\n"
 msgstr ""
-"Le redémarrage du/des service(s) n'a pas été appliqué\\nVeuillez considérer "
-"redémarrer les services qui ont été mis à jour pour appliquer complètement "
-"la mise à niveau\\n"
+"Le redémarrage du/des service(s) n'a pas été appliqué\\nPensez à redémarrer "
+"les services qui ont été mis à jour pour appliquer complètement la mise à "
+"niveau\\n"
 
 #: src/lib/restart_services.sh:86
 #, sh-format
@@ -777,10 +788,35 @@ msgstr ""
 "Aucun service nécessitant un redémarrage suite à la mise à jour n'a été "
 "trouvé\\n"
 
+#: src/lib/set_interval.sh:12
+#, sh-format
+msgid "Current interval between automated update checks: ${check_interval}"
+msgstr ""
+"Intervalle actuel entre les vérifications automatiques des mises à jour : "
+"${check_interval}"
+
+#: src/lib/set_interval.sh:17
+#, sh-format
+msgid ""
+"Invalid interval: '${interval}'\\nExpected a whole number followed by min, h "
+"or d (e.g. 30min, 2h, 1d)"
+msgstr ""
+"Intervalle invalide : '${interval}'\\nIndiquez un nombre entier suivi de "
+"min, h ou d (par exemple 30min, 2h, 1d)"
+
+#: src/lib/set_interval.sh:42
+#, sh-format
+msgid ""
+"The interval between automated update checks has been set to "
+"${check_interval}"
+msgstr ""
+"L'intervalle entre les vérifications automatiques des mises à jour est "
+"maintenant de ${check_interval}"
+
 #: src/lib/tray.sh:20
 #, sh-format
 msgid "${_name} tray desktop file not found"
-msgstr "Le fichier ${_name} tray desktop n'a pas été trouvé"
+msgstr "Le fichier .desktop de l'applet de ${_name} est introuvable"
 
 #: src/lib/tray.sh:27
 #, sh-format
@@ -793,19 +829,18 @@ msgid ""
 "The '${tray_desktop_file_autostart}' file has been created, the ${_name} "
 "systray applet will be automatically started at boot\\n"
 msgstr ""
-"Le fichier '${tray_desktop_file_autostart}' a été créé, l'applet systray "
-"${_name} sera automatiquement démarré au démarrage du système\\n"
+"Le fichier '${tray_desktop_file_autostart}' a été créé, l'applet de ${_name} "
+"sera lancée automatiquement au démarrage du système\\n"
 
 #: src/lib/tray.sh:62
 #, sh-format
 msgid "There's already a running instance of the ${_name} systray applet"
-msgstr ""
-"Il y a déjà une instance de l'applet systray d'${_name} en cours d'exécution"
+msgstr "L'applet de ${_name} est déjà en cours d'exécution"
 
 #: src/lib/tray.sh:66
 #, sh-format
 msgid "Starting the ${_name} systray applet"
-msgstr "Démarrage de l'applet systray ${_name}"
+msgstr "Démarrage de l'applet de ${_name}"
 
 #: src/lib/update.sh:9
 #, sh-format
@@ -843,66 +878,100 @@ msgstr "Page suivante"
 #: src/tray/src/tray_helpers.rs:261
 #, rust-format
 msgid "{days}d"
-msgstr "{days}j"
+msgstr "{days} j"
 
 #: src/tray/src/tray_helpers.rs:264
 #, rust-format
 msgid "{hours}h"
-msgstr "{hours}h"
+msgstr "{hours} h"
 
 #: src/tray/src/tray_helpers.rs:267
 #, rust-format
 msgid "{minutes}m"
-msgstr "{minutes}m"
+msgstr "{minutes} min"
 
 #: src/tray/src/tray_helpers.rs:270
 #, rust-format
 msgid "{seconds}s"
-msgstr "{seconds}s"
+msgstr "{seconds} s"
 
-#: src/tray/src/tray.rs:75 src/tray/src/tray.rs:114
+#: src/tray/src/tray.rs:34
+msgid "Every 10 minutes"
+msgstr "Toutes les 10 minutes"
+
+#: src/tray/src/tray.rs:35
+msgid "Every 30 minutes"
+msgstr "Toutes les 30 minutes"
+
+#: src/tray/src/tray.rs:36
+msgid "Every hour"
+msgstr "Toutes les heures"
+
+#: src/tray/src/tray.rs:37
+msgid "Every 6 hours"
+msgstr "Toutes les 6 heures"
+
+#: src/tray/src/tray.rs:38
+msgid "Every day"
+msgstr "Tous les jours"
+
+#: src/tray/src/tray.rs:39
+#, rust-format
+msgid "Custom ({interval})"
+msgstr "Personnalisé ({interval})"
+
+#: src/tray/src/tray.rs:92 src/tray/src/tray.rs:131
 msgid "System is up to date"
 msgstr "Le système est à jour"
 
-#: src/tray/src/tray.rs:78 src/tray/src/tray.rs:127
+#: src/tray/src/tray.rs:95 src/tray/src/tray.rs:144
 #, rust-format
 msgid "{count} updates available"
 msgstr "{count} mises à jour disponibles"
 
-#: src/tray/src/tray.rs:150
+#: src/tray/src/tray.rs:167
 #, rust-format
 msgid "All ({count})"
 msgstr "Tous ({count})"
 
-#: src/tray/src/tray.rs:164
+#: src/tray/src/tray.rs:181
 #, rust-format
 msgid "Packages ({count})"
 msgstr "Paquets ({count})"
 
-#: src/tray/src/tray.rs:180
+#: src/tray/src/tray.rs:197
 #, rust-format
 msgid "AUR ({count})"
 msgstr "AUR ({count})"
 
-#: src/tray/src/tray.rs:194
+#: src/tray/src/tray.rs:211
 #, rust-format
 msgid "Flatpak ({count})"
 msgstr "Flatpak ({count})"
 
-#: src/tray/src/tray.rs:216
+#: src/tray/src/tray.rs:233
 #, rust-format
 msgid "Last check {last_check} ago"
 msgstr "Dernière vérification il y a {last_check}"
 
-#: src/tray/src/tray.rs:233
+#: src/tray/src/tray.rs:250
 #, rust-format
 msgid "Next check in {next_check}"
 msgstr "Prochaine vérification dans {next_check}"
 
-#: src/tray/src/tray.rs:258
+#
+#: src/tray/src/tray.rs:284
+msgid "Check frequency"
+msgstr "Fréquence des vérifications"
+
+#: src/tray/src/tray.rs:316
+msgid "Run Packarch-Update"
+msgstr "Lancer Packarch-Update"
+
+#: src/tray/src/tray.rs:324
 msgid "Check for updates"
 msgstr "Vérifier les mises à jour"
 
-#: src/tray/src/tray.rs:269
+#: src/tray/src/tray.rs:335
 msgid "Exit"
 msgstr "Quitter"

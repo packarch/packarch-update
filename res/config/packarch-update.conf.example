@@ -18,5 +18,6 @@
 #DiffProg=$DIFFPROG
 #ShowTrayWhenRelevant
 #TrayUpdatesPerPage=0
-#TrayIconStyle=blue
+#CheckInterval=10min
+#TrayIconStyle=yellow
 #ColorblindMode

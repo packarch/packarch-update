@@ -7,7 +7,7 @@
 # Eder Etxebarria <eder.etxebarria@ni.eus>, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 4.5.1\n"
+"Project-Id-Version: Packarch-Update 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-10-23 13:30+0200\n"
@@ -35,7 +35,7 @@ msgstr "Hurrengo paketeek eraikitze-prozesuak zain dituzte ALHPn:"
 msgid "Error during ALHP check:"
 msgstr "Errorea ALHP egiaztatzean:"
 
-#: src/lib/check.sh:10
+#: src/lib/check.sh:14
 #, sh-format
 msgid "Automated update checks have been enabled"
 msgstr "Eguneraketa-egiaztapen automatikoak gaituta daude"
@@ -356,6 +356,13 @@ msgstr ""
 #: src/lib/help.sh:25
 #, sh-format
 msgid ""
+"  --interval [Val]  Display or set the interval between automated update "
+"checks, as a whole number followed by min, h or d (e.g. '--interval 30min')"
+msgstr ""
+
+#: src/lib/help.sh:26
+#, sh-format
+msgid ""
 "  --tray            Launch the ${_name} systray applet, you can optionally "
 "add the '--enable' argument to start it automatically at boot"
 msgstr ""
@@ -363,22 +370,22 @@ msgstr ""
 "izanez gero, '--enable' argumentua gehitu dezakezu abiaraztean automatikoki "
 "hasteko"
 
-#: src/lib/help.sh:26
+#: src/lib/help.sh:27
 #, sh-format
 msgid "  -h, --help        Display this help message and exit"
 msgstr "  -h, --help         Laguntza mezu hau erakutsi eta irten"
 
-#: src/lib/help.sh:27
+#: src/lib/help.sh:28
 #, sh-format
 msgid "  -V, --version     Display version information and exit"
 msgstr "  -V, --version      Bertsioaren informazioa erakutsi eta irten"
 
-#: src/lib/help.sh:29
+#: src/lib/help.sh:30
 #, sh-format
 msgid "For more information, see the ${name}(1) man page."
 msgstr "Informazio gehiagorako, ikus ${name}(1) man orrialdea."
 
-#: src/lib/help.sh:30
+#: src/lib/help.sh:31
 #, sh-format
 msgid ""
 "Certain options can be enabled, disabled or modified via the ${name}.conf "
@@ -559,17 +566,16 @@ msgid "The update has been aborted\\n"
 msgstr "Eguneraketa bertan behera utzi da\\n"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
-#: src/tray/src/tray.rs:76 src/tray/src/tray.rs:125
+#: src/tray/src/tray.rs:93 src/tray/src/tray.rs:142
 #, sh-format
 msgid "1 update available"
 msgstr "Eguneraketa 1 erabilgarri"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
 #: src/lib/notification.sh:23 src/lib/notification.sh:25
-#: src/tray/src/tray.rs:250
 #, sh-format
-msgid "Run Packarch-Update"
-msgstr "Exekutatu Packarch-Update"
+msgid "Run ${_name}"
+msgstr "Exekutatu ${_name}"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
 #: src/lib/notification.sh:23 src/lib/notification.sh:25
@@ -764,6 +770,25 @@ msgstr ""
 msgid "No service requiring a post upgrade restart found\\n"
 msgstr "Ez da aurkitu eguneratu ondoren berrabiarazi behar den zerbitzurik\\n"
 
+#: src/lib/set_interval.sh:12
+#, sh-format
+msgid "Current interval between automated update checks: ${check_interval}"
+msgstr ""
+
+#: src/lib/set_interval.sh:17
+#, sh-format
+msgid ""
+"Invalid interval: '${interval}'\\nExpected a whole number followed by min, h "
+"or d (e.g. 30min, 2h, 1d)"
+msgstr ""
+
+#: src/lib/set_interval.sh:42
+#, sh-format
+msgid ""
+"The interval between automated update checks has been set to "
+"${check_interval}"
+msgstr ""
+
 #: src/lib/tray.sh:20
 #, sh-format
 msgid "${_name} tray desktop file not found"
@@ -847,49 +872,83 @@ msgstr "{minutes}m"
 msgid "{seconds}s"
 msgstr "{seconds}s"
 
-#: src/tray/src/tray.rs:75 src/tray/src/tray.rs:114
+#: src/tray/src/tray.rs:34
+msgid "Every 10 minutes"
+msgstr ""
+
+#: src/tray/src/tray.rs:35
+msgid "Every 30 minutes"
+msgstr ""
+
+#: src/tray/src/tray.rs:36
+msgid "Every hour"
+msgstr ""
+
+#: src/tray/src/tray.rs:37
+msgid "Every 6 hours"
+msgstr ""
+
+#: src/tray/src/tray.rs:38
+msgid "Every day"
+msgstr ""
+
+#: src/tray/src/tray.rs:39
+#, rust-format
+msgid "Custom ({interval})"
+msgstr ""
+
+#: src/tray/src/tray.rs:92 src/tray/src/tray.rs:131
 msgid "System is up to date"
 msgstr "Sistema eguneratuta dago"
 
-#: src/tray/src/tray.rs:78 src/tray/src/tray.rs:127
+#: src/tray/src/tray.rs:95 src/tray/src/tray.rs:144
 #, rust-format
 msgid "{count} updates available"
 msgstr "{count} eguneraketa erabilgarri"
 
-#: src/tray/src/tray.rs:150
+#: src/tray/src/tray.rs:167
 #, rust-format
 msgid "All ({count})"
 msgstr "Guztiak ({count})"
 
-#: src/tray/src/tray.rs:164
+#: src/tray/src/tray.rs:181
 #, rust-format
 msgid "Packages ({count})"
 msgstr "Paketeak ({count})"
 
-#: src/tray/src/tray.rs:180
+#: src/tray/src/tray.rs:197
 #, rust-format
 msgid "AUR ({count})"
 msgstr "AUR ({count})"
 
-#: src/tray/src/tray.rs:194
+#: src/tray/src/tray.rs:211
 #, rust-format
 msgid "Flatpak ({count})"
 msgstr "Flatpak ({count})"
 
-#: src/tray/src/tray.rs:216
+#: src/tray/src/tray.rs:233
 #, rust-format
 msgid "Last check {last_check} ago"
 msgstr "Azken egiaztapena duela {last_check}"
 
-#: src/tray/src/tray.rs:233
+#: src/tray/src/tray.rs:250
 #, rust-format
 msgid "Next check in {next_check}"
 msgstr "Hurrengo egiaztapena {next_check} barru"
 
-#: src/tray/src/tray.rs:258
+#: src/tray/src/tray.rs:284
+#, fuzzy
+msgid "Check frequency"
+msgstr "Eguneraketak bilatu"
+
+#: src/tray/src/tray.rs:316
+msgid "Run Packarch-Update"
+msgstr "Exekutatu Packarch-Update"
+
+#: src/tray/src/tray.rs:324
 msgid "Check for updates"
 msgstr "Eguneraketak bilatu"
 
-#: src/tray/src/tray.rs:269
+#: src/tray/src/tray.rs:335
 msgid "Exit"
 msgstr "Irten"

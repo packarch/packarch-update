@@ -8,6 +8,13 @@
 # shellcheck disable=SC2154
 config_file="${XDG_CONFIG_HOME:-${HOME}/.config}/${name}/${name}.conf"
 
+# Packarch-Update replaces Cachy-Update (installed as "arch-update"): take over its configuration file if there is no own one yet
+old_config_file="${XDG_CONFIG_HOME:-${HOME}/.config}/arch-update/arch-update.conf"
+if [ ! -e "${config_file}" ] && [ -f "${old_config_file}" ]; then
+	mkdir -p "${config_file%/*}" && cp "${old_config_file}" "${config_file}" 2> /dev/null
+fi
+unset old_config_file
+
 # Check options in the packarch-update.conf configuration file if it exists
 if [ -f "${config_file}" ]; then
 	# Check the "NoColor" option in packarch-update.conf
@@ -76,7 +83,11 @@ if [ -f "${config_file}" ]; then
 
 	# Check the "TrayIconStyle" option in packarch-update.conf
 	# shellcheck disable=SC2034
-	tray_icon_style=$(grep -E '^[[:space:]]*TrayIconStyle[[:space:]]*=[[:space:]]*(blue|light|dark)[[:space:]]*$' "${config_file}" 2> /dev/null | awk -F '=' '{print $2}' | tr -d '[:space:]')
+	tray_icon_style=$(grep -E '^[[:space:]]*TrayIconStyle[[:space:]]*=[[:space:]]*(yellow|blue|light|dark)[[:space:]]*$' "${config_file}" 2> /dev/null | awk -F '=' '{print $2}' | tr -d '[:space:]')
+
+	# Check the "CheckInterval" option in packarch-update.conf
+	# shellcheck disable=SC2034
+	check_interval=$(grep -E '^[[:space:]]*CheckInterval[[:space:]]*=[[:space:]]*[1-9][0-9]*(min|h|d)[[:space:]]*$' "${config_file}" 2> /dev/null | tail -n 1 | awk -F '=' '{print $2}' | tr -d '[:space:]')
 
 	# Check the "ColorblindMode" option in packarch-update.conf
 	# shellcheck disable=SC2034
@@ -90,4 +101,7 @@ fi
 [ -z "${old_packages_num}" ] && old_packages_num="3"
 [ -z "${uninstalled_packages_num}" ] && uninstalled_packages_num="0"
 [ -z "${tray_updates_per_page}" ] && tray_updates_per_page="0"
-[ -z "${tray_icon_style}" ] && tray_icon_style="blue"
+[ -z "${tray_icon_style}" ] && tray_icon_style="yellow"
+# Must match the "OnUnitActiveSec" value of res/systemd/packarch-update.timer
+default_check_interval="10min"
+[ -z "${check_interval}" ] && check_interval="${default_check_interval}"

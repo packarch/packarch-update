@@ -28,6 +28,7 @@ Features:
 - Check for recent Arch Linux news (and offers to display them if there are).
 - Check for orphan packages (and offers to remove them if there are).
 - Check for old & uninstalled packages in cache (and offers to remove them if there are).
+- Check for pacnew & pacsave files (and offers to process them if there are).
 - Check for pending kernel update requiring a reboot (and offers to do so if there's one).
 - Check for services requiring a post upgrade restart (and offers to do so if there are).
 - Support for `sudo`, `sudo-rs`, `doas` & `run0`.
@@ -35,7 +36,7 @@ Features:
 
 Optional support for:
 
-- AUR packages (via `paru`, `yay` or `pikaur`).
+- AUR packages (via `yay`, `paru` or `pikaur`).
 - Flatpak packages (via `flatpak`).
 - Desktop notifications (via `libnotify`).
 - Check for ALHP build queue or outdated mirrors (via `alhp-utils`).
@@ -60,8 +61,8 @@ sudo pacman -S --needed bash systemd pacman pacman-contrib archlinux-contrib gli
 
 Additional optional dependencies you might want or need:
 
+- [yay](https://aur.archlinux.org/packages/yay): AUR Packages support (used first when several AUR helpers are installed)
 - [paru](https://aur.archlinux.org/packages/paru): AUR Packages support
-- [yay](https://aur.archlinux.org/packages/yay): AUR Packages support
 - [pikaur](https://aur.archlinux.org/packages/pikaur): AUR Packages support
 - [flatpak](https://archlinux.org/packages/extra/x86_64/flatpak/): Flatpak Packages support
 - [libnotify](https://archlinux.org/packages/extra/x86_64/libnotify/): Desktop notifications support on new available updates (see <https://wiki.archlinux.org/title/Desktop_notifications>)
@@ -137,12 +138,12 @@ To enable automated and periodic checks for available updates, run the following
 packarch-update --check --enable
 ```
 
-By default, a check is performed **at boot and then once a day**. The check cycle can be customized, see [this chapter](#modify-the-check-cycle).
+By default, a check is performed **at boot and then once every 10 minutes**. The check cycle can be customized, see [this chapter](#modify-the-check-cycle).
 
 ### Screenshots
 
 Once started, the systray applet appears in the systray area of your panel.  
-It is the first icon on the left in the screenshot below (note that there are [different color variants available](https://github.com/Antiz96/arch-update/blob/main/res/icons/README.md) for it):
+It is the first icon on the left in the screenshot below (note that there are [different color variants available](res/icons/README.md) for it):
 
 ![icon](https://github.com/user-attachments/assets/ec5f4ab7-7eb0-4c41-8b2b-9983e789d516)
 
@@ -195,24 +196,17 @@ See the [packarch-update.conf(5) man page](https://raw.githubusercontent.com/pac
 
 ### Modify the check cycle
 
-If you enabled [the automated update checks](#the-automated-update-checks), a check for available updates is automatically launched at boot and then once a day.
+If you enabled [the automated update checks](#the-automated-update-checks), a check for available updates is automatically launched at boot and then once every 10 minutes.
 
-If you want to customize the check cycle, run `systemctl --user edit --full packarch-update.timer` and modify the `OnUnitActiveSec` value to your liking.  
-For instance, if you want `Packarch-Update` to check for new updates every 4 hours instead:
+To change this interval, pick a value in the "Check frequency" sub-menu of the systray applet, run `packarch-update --interval [Val]` (e.g. `packarch-update --interval 4h`) or set the `CheckInterval` option in the `packarch-update.conf` configuration file (see `packarch-update --edit-config`). For instance, to check for new updates every 4 hours instead:
 
 ```text
-[...]
-[Timer]
-OnStartupSec=2min
-RandomizedDelaySec=4h
-OnUnitActiveSec=1h
-[...]
+CheckInterval=4h
 ```
 
-Time units are `s` for seconds, `m` for minutes, `h` for hours, `d` for days...  
-See <https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Parsing%20Time%20Spans> for more details.
+Valid units are `min` for minutes, `h` for hours and `d` for days.
 
-In case you want `Packarch-Update` to check for new updates only once at boot, you can simply delete the `OnUnitActiveSec` line completely.
+Packarch-Update applies the option through a systemd drop-in (`~/.config/systemd/user/packarch-update.timer.d/check-interval.conf`), right away when it is set from the systray applet, with `--interval` or with `packarch-update --edit-config`, otherwise at the next update check.
 
 ### Run Packarch-Update in a specific terminal emulator
 
