@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v5.0.2](https://github.com/packarch/packarch-update/releases/tag/v5.0.2) - 2026-12-01
+
+### Changes
+
+- Orphan packages, Flatpak unused packages and old / uninstalled cached packages are removed without confirmation: new `AskCleanup` option to be asked again
+
 ## [v5.0.1](https://github.com/packarch/packarch-update/releases/tag/v5.0.1) - 2026-12-01
 
 ### Changes

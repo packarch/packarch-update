@@ -9,6 +9,7 @@
 #NoNotification
 #NoALHPCheck
 #ShowNews
+#AskCleanup
 #NewsNum=5
 #NewsTimeout=10
 #UpdateCheckTimeout=30

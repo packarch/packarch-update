@@ -26,8 +26,8 @@ Features:
 
 - Automatic check and listing of available updates.
 - Optional check for recent Arch Linux news before updating (`ShowNews` option, disabled by default) and `--news` to display them.
-- Check for orphan packages (and offers to remove them if there are).
-- Check for old & uninstalled packages in cache (and offers to remove them if there are).
+- Check for orphan packages (and removes them if there are, without confirmation unless the `AskCleanup` option is set).
+- Check for old & uninstalled packages in cache (and removes them if there are, without confirmation unless the `AskCleanup` option is set).
 - Check for pacnew & pacsave files (and offers to process them if there are).
 - Check for pending kernel update requiring a reboot (and offers to do so if there's one).
 - Check for services requiring a post upgrade restart (and offers to do so if there are).

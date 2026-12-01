@@ -1,4 +1,4 @@
-packarch-update.conf(5) ["Packarch-Update 5.0.1" ["Packarch-Update Manual"]]
+packarch-update.conf(5) ["Packarch-Update 5.0.2" ["Packarch-Update Manual"]]
 
 # NAME
 
@@ -42,6 +42,9 @@ Options are case sensitive, so capital letters have to be respected.
 
 *ShowNews*
 	Look for recent Arch Linux news before updating and offer to read them. Disabled by default on Packarch (the news can still be displayed with the `-n / --news` option, see the *packarch-update*(1) man page).
+
+*AskCleanup*
+	Ask for confirmation before removing orphan packages, Flatpak unused packages and old / uninstalled cached packages. By default on Packarch, they are removed without confirmation.
 
 *NewsNum=[Num]*
 	Number of Arch news to display before updating (with the `ShowNews` option) and with the `-n / --news` option (see the *packarch-update*(1) man page for more details). Defaults to 5.

@@ -10,10 +10,15 @@ if [ -n "${flatpak_unused}" ]; then
 	main_msg "$(eval_gettext "Flatpak Unused Packages:")"
 	echo -e "${flatpak_unused}\n"
 
-	if [ "$(echo "${flatpak_unused}" | wc -l)" -eq 1 ]; then
-		ask_msg "$(eval_gettext "Would you like to remove this Flatpak unused package now? [y/N]")"
+	if [ -n "${ask_cleanup}" ]; then
+		if [ "$(echo "${flatpak_unused}" | wc -l)" -eq 1 ]; then
+			ask_msg "$(eval_gettext "Would you like to remove this Flatpak unused package now? [y/N]")"
+		else
+			ask_msg "$(eval_gettext "Would you like to remove these Flatpak unused packages now? [y/N]")"
+		fi
 	else
-		ask_msg "$(eval_gettext "Would you like to remove these Flatpak unused packages now? [y/N]")"
+		answer="$(eval_gettext "y")"
+		flatpak_noconfirm_opt=("-y")
 	fi
 
 	# shellcheck disable=SC2154
@@ -22,7 +27,7 @@ if [ -n "${flatpak_unused}" ]; then
 			echo
 			main_msg "$(eval_gettext "Removing Flatpak Unused Packages...")"
 
-			if ! flatpak uninstall --unused; then
+			if ! flatpak uninstall --unused "${flatpak_noconfirm_opt[@]}"; then
 				echo
 				error_msg "$(eval_gettext "An error has occurred during the removal process\nThe removal has been aborted\n")"
 			else

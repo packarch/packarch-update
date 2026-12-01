@@ -6,7 +6,7 @@
 # Momchil Nikolov momchil.nikolov@outlook.com, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 5.0.1\n"
+"Project-Id-Version: Packarch-Update 5.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-07-19 00:00+0000\n"
@@ -135,40 +135,41 @@ msgstr ""
 msgid "Flatpak Unused Packages:"
 msgstr "Неизползвани Flatpak пакети:"
 
-#: src/lib/flatpak_unused_packages.sh:14
+#: src/lib/flatpak_unused_packages.sh:15
 #, sh-format
 msgid "Would you like to remove this Flatpak unused package now? [y/N]"
 msgstr "Желаете ли да премахнете този неизползван Flatpak пакет сега? [y/N]"
 
-#: src/lib/flatpak_unused_packages.sh:16
+#: src/lib/flatpak_unused_packages.sh:17
 #, sh-format
 msgid "Would you like to remove these Flatpak unused packages now? [y/N]"
 msgstr "Желаете ли да премахнете тези неизползвани Flatpak пакети сега? [y/N]"
 
-#: src/lib/flatpak_unused_packages.sh:21 src/lib/full_upgrade.sh:19
+#: src/lib/flatpak_unused_packages.sh:20 src/lib/flatpak_unused_packages.sh:26
+#: src/lib/full_upgrade.sh:19 src/lib/kernel_reboot.sh:15
+#: src/lib/list_packages.sh:83 src/lib/orphan_packages.sh:20
+#: src/lib/orphan_packages.sh:26 src/lib/packages_cache.sh:30
+#: src/lib/packages_cache.sh:35 src/lib/pacnew_files.sh:21
+#, sh-format
+msgid "y"
+msgstr "y"
+
+#: src/lib/flatpak_unused_packages.sh:26 src/lib/full_upgrade.sh:19
 #: src/lib/kernel_reboot.sh:15 src/lib/list_packages.sh:83
-#: src/lib/orphan_packages.sh:21 src/lib/packages_cache.sh:31
+#: src/lib/orphan_packages.sh:26 src/lib/packages_cache.sh:35
 #: src/lib/pacnew_files.sh:21
 #, sh-format
 msgid "Y"
 msgstr "Y"
 
-#: src/lib/flatpak_unused_packages.sh:21 src/lib/full_upgrade.sh:19
-#: src/lib/kernel_reboot.sh:15 src/lib/list_packages.sh:83
-#: src/lib/orphan_packages.sh:21 src/lib/packages_cache.sh:31
-#: src/lib/pacnew_files.sh:21
-#, sh-format
-msgid "y"
-msgstr "y"
-
-#: src/lib/flatpak_unused_packages.sh:23
+#: src/lib/flatpak_unused_packages.sh:28
 #, sh-format
 msgid "Removing Flatpak Unused Packages..."
 msgstr "Премахване на неизползваните Flatpak пакети..."
 
-#: src/lib/flatpak_unused_packages.sh:27 src/lib/orphan_packages.sh:28
-#: src/lib/packages_cache.sh:39 src/lib/packages_cache.sh:49
-#: src/lib/packages_cache.sh:59 src/lib/packages_cache.sh:68
+#: src/lib/flatpak_unused_packages.sh:32 src/lib/orphan_packages.sh:33
+#: src/lib/packages_cache.sh:43 src/lib/packages_cache.sh:53
+#: src/lib/packages_cache.sh:63 src/lib/packages_cache.sh:72
 #, sh-format
 msgid ""
 "An error has occurred during the removal process\\nThe removal has been "
@@ -176,18 +177,18 @@ msgid ""
 msgstr ""
 "Възникна грешка при процеса на премахване\\nПремахването е прекратено\\n"
 
-#: src/lib/flatpak_unused_packages.sh:30 src/lib/orphan_packages.sh:31
+#: src/lib/flatpak_unused_packages.sh:35 src/lib/orphan_packages.sh:36
 #, sh-format
 msgid "The removal has been applied\\n"
 msgstr "Премахването е извършено\\n"
 
-#: src/lib/flatpak_unused_packages.sh:35 src/lib/orphan_packages.sh:37
-#: src/lib/packages_cache.sh:76
+#: src/lib/flatpak_unused_packages.sh:40 src/lib/orphan_packages.sh:42
+#: src/lib/packages_cache.sh:80
 #, sh-format
 msgid "The removal hasn't been applied\\n"
 msgstr "Премахването не е извършено\\n"
 
-#: src/lib/flatpak_unused_packages.sh:39
+#: src/lib/flatpak_unused_packages.sh:44
 #, sh-format
 msgid "No Flatpak unused package found\\n"
 msgstr "Няма намерени неизползвани Flatpak пакети\\n"
@@ -582,7 +583,7 @@ msgstr "Файлът с десктоп запис за ${_name} не е наме
 msgid "Orphan Packages:"
 msgstr "Изоставени пакети:"
 
-#: src/lib/orphan_packages.sh:14
+#: src/lib/orphan_packages.sh:15
 #, sh-format
 msgid ""
 "Would you like to remove this orphan package (and its potential "
@@ -591,7 +592,7 @@ msgstr ""
 "Желаете ли да премахнете този изоставен пакет (и възможните му зависимости) "
 "сега? [y/N]"
 
-#: src/lib/orphan_packages.sh:16
+#: src/lib/orphan_packages.sh:17
 #, sh-format
 msgid ""
 "Would you like to remove these orphan packages (and their potential "
@@ -600,48 +601,48 @@ msgstr ""
 "Желаете ли да премахнете тези изоставени пакети (и възможните им "
 "зависимости) сега? [y/N]"
 
-#: src/lib/orphan_packages.sh:23
+#: src/lib/orphan_packages.sh:28
 #, sh-format
 msgid "Removing Orphan Packages...\\n"
 msgstr "Премахване на изоставените пакети...\\n"
 
-#: src/lib/orphan_packages.sh:41
+#: src/lib/orphan_packages.sh:46
 #, sh-format
 msgid "No orphan package found\\n"
 msgstr "Няма намерени изоставени пакети\\n"
 
-#: src/lib/packages_cache.sh:20
+#: src/lib/packages_cache.sh:21
 #, sh-format
 msgid "Cached Packages:\\nThere's an old or uninstalled cached package\\n"
 msgstr "Кеширани пакети:\\nИма стар или деинсталиран кеширан пакет\\n"
 
-#: src/lib/packages_cache.sh:22
+#: src/lib/packages_cache.sh:23
 #, sh-format
 msgid "Would you like to remove it from the cache now? [Y/n]"
 msgstr "Желаете ли да го премахнете от кеша сега? [Y/n]"
 
-#: src/lib/packages_cache.sh:24
+#: src/lib/packages_cache.sh:25
 #, sh-format
 msgid ""
 "Cached Packages:\\nThere are old and / or uninstalled cached packages\\n"
 msgstr "Кеширани пакети:\\nИма стари и/или деинсталирани кеширани пакети\\n"
 
-#: src/lib/packages_cache.sh:26
+#: src/lib/packages_cache.sh:27
 #, sh-format
 msgid "Would you like to remove them from the cache now? [Y/n]"
 msgstr "Желаете ли да ги премахнете от кеша сега? [Y/n]"
 
-#: src/lib/packages_cache.sh:34 src/lib/packages_cache.sh:55
+#: src/lib/packages_cache.sh:38 src/lib/packages_cache.sh:59
 #, sh-format
 msgid "Removing old cached packages..."
 msgstr "Премахване на старите кеширани пакети..."
 
-#: src/lib/packages_cache.sh:45 src/lib/packages_cache.sh:64
+#: src/lib/packages_cache.sh:49 src/lib/packages_cache.sh:68
 #, sh-format
 msgid "Removing uninstalled cached packages..."
 msgstr "Премахване на деинсталираните кеширани пакети..."
 
-#: src/lib/packages_cache.sh:80
+#: src/lib/packages_cache.sh:84
 #, sh-format
 msgid "No old or uninstalled cached package found\\n"
 msgstr "Няма намерени стари или деинсталирани кеширани пакети\\n"
