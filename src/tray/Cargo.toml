@@ -1,9 +1,9 @@
 [package]
-name = "arch-update-tray"
+name = "packarch-update-tray"
 version = "4.5.1"
 authors = ["Robin Candau <robincandau@mailbox.org>"]
 edition = "2024"
-description = "A systray applet for Arch-Update"
+description = "A systray applet for Packarch-Update"
 license = "GPL-3.0-or-later"
 
 [dependencies]

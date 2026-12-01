@@ -1,0 +1,22 @@
+[Desktop Entry]
+Name=Packarch-Update
+Comment=An interactive update notifier & applier for Packarch
+Comment[be]=Інтэрактыўны апавяшчальнік і ўсталёўшчык абнаўленняў для Packarch
+Comment[bg]=Интерактивен нотификатор и инструмент за актуализиране за Packarch
+Comment[de]=Ein interaktiver Update-Benachrichtiger und -Anwender für Packarch
+Comment[es]=Notificador y gestor de actualizaciones para Packarch
+Comment[eu]=Packarchentzako eguneraketa-jakinarazle eta aplikatzaile interaktiboa.
+Comment[fr]=Un notificateur & applicateur de mises à jour interactif pour Packarch
+Comment[it]=Un sistema interattivo di notifica & applicazione degli aggiornamenti per Packarch
+Comment[ja]=Packarch 用の対話式アップデート通知 & 適用システム
+Comment[ka]=ინტერაქტიური განახლებების შეტყობინება და გადატარება Packarch-ისთვის
+Comment[nb]=En interaktiv oppdateringsvarsler og -gjennomfører for Packarch
+Comment[ru]=Интерактивный помощник по обновлению Packarch: уведомляет об обновлениях и устанавливает их
+Comment[tr]=Packarch için etkileşimli bir güncelleme bildiricisi ve uygulayıcısı
+Comment[vi]=Công cụ thông báo & cập nhật tương tác cho Packarch
+Comment[zh_CN]=Packarch 的交互式更新通知 & 应用工具
+Icon=packarch-update-blue
+Type=Application
+Terminal=true
+Exec=packarch-update
+Categories=Utility

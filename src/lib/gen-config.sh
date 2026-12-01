@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# gen.config.sh: Generate a default "arch-update.conf" configuration file (if it doesn't exists yet)
+# gen.config.sh: Generate a default "packarch-update.conf" configuration file (if it doesn't exists yet)
 # https://github.com/Antiz96/arch-update
 # SPDX-License-Identifier: GPL-3.0-or-later
 

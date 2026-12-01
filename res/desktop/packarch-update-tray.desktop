@@ -1,0 +1,22 @@
+[Desktop Entry]
+Name=Packarch-Update Systray Applet
+Comment=Systray applet for Packarch-Update
+Comment[be]=Аплет сістэмнага трэя для Packarch-Update
+Comment[bg]=Аплет в системния трей за Packarch-Update
+Comment[de]=Packarch-Update-Minianwendung für den Benachrichtigungsbereich
+Comment[es]=Applet de bandeja del sistema para Packarch-Update
+Comment[eu]=Packarch-Updaterako systray applet-a
+Comment[fr]=Applet systray pour Packarch-Update
+Comment[it]=Applet del vassoio di sistema per Packarch-Update
+Comment[ja]=Packarch-Update 用のシステムトレイアプレット
+Comment[ka]=Packarch-Update-ის აპლეტი სისტემურ საათთან
+Comment[nb]=Miniprogam for å legge Packarch-Update i systemkurven
+Comment[ru]=Апплет Packarch-Update в системном трее
+Comment[tr]=Packarch-Update sistem tepsisi uygulaması
+Comment[vi]=Ứng dụng con khay hệ thống cho Packarch-Update
+Comment[zh_CN]=Packarch-Update 的系统托盘小程序
+Icon=packarch-update_updates-available-blue
+Type=Application
+Exec=/bin/sh -c "sleep 3 && packarch-update --tray"
+Categories=Utility
+NoDisplay=true

@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for considering contributing to [Arch-Update](https://github.com/Antiz96/arch-update)!
+Thank you for considering contributing to [Packarch-Update](https://github.com/Antiz96/arch-update)!
 
 With the exception of the [general rules](#general-rules) (which **must** be acknowledged and applied in any contribution / interaction in this project), these guidelines represent an ideal target & standards that I would like this project to follow but may not all be **strictly** enforced (depending on the situation).
 
@@ -24,8 +24,8 @@ Basic common sense applies to every contributions & discussions: stay polite and
 
 Use English as much as possible for contributions & discussions. If required, I can also speak French, but it's important that contributions & discussions remain intelligible to most people.
 
-Arch-Update is primarily developed and tested for *vanilla* Arch Linux. While it *should* work on most Arch Linux based distributions, these are only supported at a "best effort" level. Full and continuous compatibility with such derivative distributions is not guaranteed. Bug reports, suggestions and patches specific to a derivative distribution can still be submitted regardless but note that they are not guaranteed to be addressed or accepted.  
-One strict exception is Arch Linux based distributions that do not use systemd, which are not supported *at all*. Arch-Update relies on multiple systemd tools and therefore expects a systemd based environment to function properly. As such, derivative distributions that do not use systemd cannot be reliably supported. Bug reports, suggestions and patches specific to these derivative distributions will *not* be considered.
+Packarch-Update is primarily developed and tested for *vanilla* Arch Linux. While it *should* work on most Arch Linux based distributions, these are only supported at a "best effort" level. Full and continuous compatibility with such derivative distributions is not guaranteed. Bug reports, suggestions and patches specific to a derivative distribution can still be submitted regardless but note that they are not guaranteed to be addressed or accepted.  
+One strict exception is Arch Linux based distributions that do not use systemd, which are not supported *at all*. Packarch-Update relies on multiple systemd tools and therefore expects a systemd based environment to function properly. As such, derivative distributions that do not use systemd cannot be reliably supported. Bug reports, suggestions and patches specific to these derivative distributions will *not* be considered.
 
 ## Open an issue
 
@@ -48,9 +48,9 @@ Apart from trivial changes (like simple typo fixes), it is advised to first [ope
 
 ### Development tips
 
-You can override the path to the Arch-Update libraries directory with the `$ARCH_UPDATE_LIBDIR` environment variable, allowing to test libraries during development. For instance: `ARCH_UPDATE_LIBDIR="${PWD}/src/lib" arch-update`
+You can override the path to the Packarch-Update libraries directory with the `$PACKARCH_UPDATE_LIBDIR` environment variable, allowing to test libraries during development. For instance: `PACKARCH_UPDATE_LIBDIR="${PWD}/src/lib" packarch-update`
 
-You can also override the path to the Arch-Update systray applet binary with the `$ARCH_UPDATE_TRAY_BIN` environment variable, allowing to test the systray applet binary during development. For instance: `ARCH_UPDATE_TRAY_BIN="${PWD}/src/tray/target/release/arch-update-tray" arch-update --tray`
+You can also override the path to the Packarch-Update systray applet binary with the `$PACKARCH_UPDATE_TRAY_BIN` environment variable, allowing to test the systray applet binary during development. For instance: `PACKARCH_UPDATE_TRAY_BIN="${PWD}/src/tray/target/release/packarch-update-tray" packarch-update --tray`
 
 ### Coding style
 
@@ -62,7 +62,7 @@ For instance:
 - Variables should use the `"${var}"` format
 - Use the `{main,info,ask,warning,error}_msg` functions to print messages
 - Use `"$(eval_gettext "string")"` for any string chain that should be included in translations
-- The main `arch-update.sh` script should only be used as a wrapper around "libraries" stored in `src/lib/`
+- The main `packarch-update.sh` script should only be used as a wrapper around "libraries" stored in `src/lib/`
 - [...]
 
 Bash code is checked with [shellcheck](https://www.shellcheck.net/).  
@@ -91,7 +91,7 @@ Here are a few examples of the expected commit format:
 feat(systray): Add a right click menu to the systray applet
 
 Add a right click menu to the systray applet containing two entries:
-One to run Arch-Update and one to "exit" (close) the systray applet
+One to run Packarch-Update and one to "exit" (close) the systray applet
 
 Closes https://github.com/Antiz96/arch-update/issues/163
 ```
@@ -123,7 +123,7 @@ Split the functions inside the main script into their own separate libraries scr
 Closes https://github.com/Antiz96/arch-update/issues/230
 
 BREAKING CHANGE: The python script for the systray applet is now sourced as a library by the main script (and not executed from `"installation_prefix"/bin/` anymore).  
-People that installed Arch-Update from source will have to either uninstall it (with `make uninstall`) **before** pulling and installing the new version (with `make install`), or they will have to manually remove the `arch-update-tray` file from their system (which is under `/usr/local/bin/` if the default installation prefix was used) after upgrading from `v2.x.x` to `v3.x.x`. Otherwise, the `arch-update-tray` file will remain un-tracked on the system.
+People that installed Packarch-Update from source will have to either uninstall it (with `make uninstall`) **before** pulling and installing the new version (with `make install`), or they will have to manually remove the `packarch-update-tray` file from their system (which is under `/usr/local/bin/` if the default installation prefix was used) after upgrading from `v2.x.x` to `v3.x.x`. Otherwise, the `packarch-update-tray` file will remain un-tracked on the system.
 ```
 
 ### License
@@ -166,5 +166,5 @@ You can also support this project development (and my work in general) by making
 
 ## Thank you
 
-Once again, thank you for considering contributing to Arch-Update!  
-I'd also like to sincerely thank everyone that gave Arch-Update a star, opened issues, feature requests, pull requests or contributed to this project in any other way! :heart:
+Once again, thank you for considering contributing to Packarch-Update!  
+I'd also like to sincerely thank everyone that gave Packarch-Update a star, opened issues, feature requests, pull requests or contributed to this project in any other way! :heart:

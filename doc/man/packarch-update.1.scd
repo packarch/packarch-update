@@ -1,19 +1,19 @@
-arch-update(1) ["Arch-Update 4.5.1" ["Arch-Update Manual"]]
+packarch-update(1) ["Packarch-Update 4.5.1" ["Packarch-Update Manual"]]
 
 # NAME
 
-Arch-Update - An interactive update notifier & applier for Arch Linux that assists you with important pre / post update tasks.
+Packarch-Update - An interactive update notifier & applier for Arch Linux that assists you with important pre / post update tasks.
 
 # SYNOPSIS
 
-*arch-update* [OPTION]
+*packarch-update* [OPTION]
 
 # DESCRIPTION
 
 An interactive update notifier & applier for Arch Linux that assists you with important pre / post update tasks.
 Includes a systray applet for an easy integration with any desktop / graphical environment.
 
-Arch-Update is designed to follow usual system maintenance steps, as described in the Arch Wiki at https://wiki.archlinux.org/title/System_maintenance.
+Packarch-Update is designed to follow usual system maintenance steps, as described in the Arch Wiki at https://wiki.archlinux.org/title/System_maintenance.
 
 Features:
 
@@ -50,7 +50,7 @@ If no option is passed, launch the relevant series of functions to perform a com
 
 *-n, --news*
 	Display latest Arch news.
-	You can optionally specify how much Arch news to display as an argument, like so: `arch-update --news 10`. Defaults to 5.
+	You can optionally specify how much Arch news to display as an argument, like so: `packarch-update --news 10`. Defaults to 5.
 
 *-s, --services*
 	Check for services requiring a post upgrade restart.
@@ -59,17 +59,17 @@ If no option is passed, launch the relevant series of functions to perform a com
 	Display debug traces.
 
 *--gen-config*
-	Generate a default / example `arch-update.conf` configuration file (see the *arch-update.conf*(5) man page for more details).
-	You can optionally pass the `--force` argument to overwrite any existing `arch-update.conf` configuration file.
+	Generate a default / example `packarch-update.conf` configuration file (see the *packarch-update.conf*(5) man page for more details).
+	You can optionally pass the `--force` argument to overwrite any existing `packarch-update.conf` configuration file.
 
 *--show-config*
-	Display the content of the `arch-update.conf` configuration file (if it exists).
+	Display the content of the `packarch-update.conf` configuration file (if it exists).
 
 *--edit-config*
-	Edit the `arch-update.conf` configuration file (if it exists).
+	Edit the `packarch-update.conf` configuration file (if it exists).
 
 *--tray*
-	Start the Arch-Update systray applet.
+	Start the Packarch-Update systray applet.
 	To additionally start it automatically at boot, run `--tray --enable`.
 
 *-V, --version*
@@ -78,36 +78,36 @@ If no option is passed, launch the relevant series of functions to perform a com
 *-h, --help*
 	Display the help message.
 
-Certain options can be enabled, disabled or modified via the `arch-update.conf` configuration file, see the *arch-update.conf*(5) man page for more details.
+Certain options can be enabled, disabled or modified via the `packarch-update.conf` configuration file, see the *packarch-update.conf*(5) man page for more details.
 
 # USAGE
 
 For desktop machines, the usage consist of starting the systray applet and enabling the automated update checks.
-For headless machines, Arch-Update includes an extensive CLI.
+For headless machines, Packarch-Update includes an extensive CLI.
 
 ## The systray applet
 
 To start the systray applet and enable it automatically at boot, run the following command (preferred method for most environments, uses XDG Autostart):
 
 ```
-arch-update --tray --enable
+packarch-update --tray --enable
 ```
 
 In case your graphical environment doesn't support XDG Autostart, add the following command your environment auto-start method instead:
 
-Note that the small startup delay in the form of the `sleep 3` command may not always be required but acts as a useful trick to avoid eventual [race condition](https://en.wikipedia.org/wiki/Race_condition) issues which may lead to the systray applet unexpectedly not starting at boot. I therefore recommend its usage as a safety measure (this small delay is already applied by default with the XDG Autostart / `arch-update --tray --enable` method).
+Note that the small startup delay in the form of the `sleep 3` command may not always be required but acts as a useful trick to avoid eventual [race condition](https://en.wikipedia.org/wiki/Race_condition) issues which may lead to the systray applet unexpectedly not starting at boot. I therefore recommend its usage as a safety measure (this small delay is already applied by default with the XDG Autostart / `packarch-update --tray --enable` method).
 
 ```
-sleep 3 && arch-update --tray
+sleep 3 && packarch-update --tray
 ```
 
-The systray icon dynamically changes to indicate the current state of your system ("up to date" or "updates available"). When clicked, it launches `arch-update` in a terminal window via the `arch-update.desktop` file.
+The systray icon dynamically changes to indicate the current state of your system ("up to date" or "updates available"). When clicked, it launches `packarch-update` in a terminal window via the `packarch-update.desktop` file.
 
-The systray applet menu shows further information (like the list of pending updates, time of the last and next checks, ...) and allows to trigger specific actions (like running Arch-Update, check for updates, ...).
+The systray applet menu shows further information (like the list of pending updates, time of the last and next checks, ...) and allows to trigger specific actions (like running Packarch-Update, check for updates, ...).
 
 *Notes:*
 
-- If clicking the systray applet does nothing, please read the *"Run Arch-Update in a specific terminal emulator"* chapter in the *"TIPS & TRICKS AND TROUBLESHOOTING"* section below.
+- If clicking the systray applet does nothing, please read the *"Run Packarch-Update in a specific terminal emulator"* chapter in the *"TIPS & TRICKS AND TROUBLESHOOTING"* section below.
 - GNOME shell does not support systray icons natively, GNOME users need to install the "AppIndicator and KStatusNotifierItem Support" extension for the systray applet to work.
 
 ## Automated update checks
@@ -115,7 +115,7 @@ The systray applet menu shows further information (like the list of pending upda
 To enable automated and periodic checks for available updates, run the following command:
 
 ```
-arch-update --check --enable
+packarch-update --check --enable
 ```
 
 By default, a check is performed *at boot and then once every 6 hours*. The check cycle can be customized, see the *"Modify the check cycle"* chapter in the *"TIPS & TRICKS AND TROUBLESHOOTING"* section below.
@@ -126,9 +126,9 @@ By default, a check is performed *at boot and then once every 6 hours*. The chec
 
 If you enabled the automated update checks, a check for available updates is automatically launched at boot and then once each 6 hours.
 
-If you want to customize the check cycle, run `systemctl --user edit --full arch-update.timer` and modify the `OnUnitActiveSec` value to your liking.
+If you want to customize the check cycle, run `systemctl --user edit --full packarch-update.timer` and modify the `OnUnitActiveSec` value to your liking.
 
-For instance, if you want `Arch-Update` to check for new updates every 4 hours instead:
+For instance, if you want `Packarch-Update` to check for new updates every 4 hours instead:
 
 ```
 [...]
@@ -143,12 +143,12 @@ Time units are `s` for seconds, `m` for minutes, `h` for hours, `d` for days...
 
 See <https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html#Parsing%20Time%20Spans> for more details.
 
-In case you want `Arch-Update` to check for new updates only once at boot, you can simply delete the `OnUnitActiveSec` line completely.
+In case you want `Packarch-Update` to check for new updates only once at boot, you can simply delete the `OnUnitActiveSec` line completely.
 
-## Run Arch-Update in a specific terminal emulator
+## Run Packarch-Update in a specific terminal emulator
 
-"gio" (used to launch the `arch-update` terminal application via the `arch-update.desktop` file when the systray applet is clicked) currently has a default limited list of known terminal emulators.  
-As such, if you don't have any of these "known" terminal emulators installed on your system, you might face an issue where clicking the systray applet does nothing (as `gio` couldn't find a terminal emulator from the said list). Incidentally, you might have multiple terminal emulators installed on your systemi and you may want to force Arch-Update to use a specific one. In both cases, you can specify which terminal emulator to use.
+"gio" (used to launch the `packarch-update` terminal application via the `packarch-update.desktop` file when the systray applet is clicked) currently has a default limited list of known terminal emulators.  
+As such, if you don't have any of these "known" terminal emulators installed on your system, you might face an issue where clicking the systray applet does nothing (as `gio` couldn't find a terminal emulator from the said list). Incidentally, you might have multiple terminal emulators installed on your systemi and you may want to force Packarch-Update to use a specific one. In both cases, you can specify which terminal emulator to use.
 
 To do so, install the `xdg-terminal-exec` package (https://archlinux.org/packages/?name=xdg-terminal-exec), create the `~/.config/xdg-terminals.list` file and add the name of the `.desktop` file of your terminal emulator of choice in it (e.g. `Alacritty.desktop`).
 
@@ -160,9 +160,9 @@ See https://github.com/Vladimir-csp/xdg-terminal-exec?tab=readme-ov-file#configu
 
 *1* Invalid option.
 
-*2* No privilege elevation command (`sudo`, `sudo-rs`, `doas` or `run0`) is installed or the one set in the `arch-update.conf` configuration file isn't found.
+*2* No privilege elevation command (`sudo`, `sudo-rs`, `doas` or `run0`) is installed or the one set in the `packarch-update.conf` configuration file isn't found.
 
-*3* Error when launching the Arch-Update systray applet.
+*3* Error when launching the Packarch-Update systray applet.
 
 *4* User didn't give the confirmation to proceed with updates.
 
@@ -186,13 +186,13 @@ See https://github.com/Vladimir-csp/xdg-terminal-exec?tab=readme-ov-file#configu
 
 *14* Libraries directory not found.
 
-*15* The "diff prog" editor set in the `arch-update.conf` configuration file isn't found.
+*15* The "diff prog" editor set in the `packarch-update.conf` configuration file isn't found.
 
 *16* Error when creating the `statedir` and / or the `tmpdir` directories.
 
-*17* User didn't give the confirmation to proceed after being warned that another instance of Arch-Update is already running.
+*17* User didn't give the confirmation to proceed after being warned that another instance of Packarch-Update is already running.
 
-*18* Error when running Arch-Update from the desktop notification action.
+*18* Error when running Packarch-Update from the desktop notification action.
 
 # SEE ALSO
 
@@ -204,7 +204,7 @@ See https://github.com/Vladimir-csp/xdg-terminal-exec?tab=readme-ov-file#configu
 *yay*(8),
 *pikaur*(1),
 *flatpak*(1),
-*arch-update.conf*(5)
+*packarch-update.conf*(5)
 
 # BUGS
 
