@@ -6,6 +6,7 @@ _packarch-update() {
 	       -d --devel
 	       -n --news
 	       -s --services
+	       -m --mirrors
 	       -D --debug
 	       --gen-config
 	       --show-config

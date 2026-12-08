@@ -4,7 +4,9 @@
 # https://github.com/Antiz96/arch-update
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-if [ -n "${packages}" ]; then
+# If the update check timed out, the list shown comes from the previous check: still run the update
+# shellcheck disable=SC2154
+if [ -n "${packages}" ] || [ -n "${packages_timeout}" ]; then
 	echo
 	main_msg "$(eval_gettext "Updating Packages...\n")"
 
@@ -20,7 +22,8 @@ if [ -n "${packages}" ]; then
 	fi
 fi
 
-if [ -n "${aur_packages}" ]; then
+# shellcheck disable=SC2154
+if [ -n "${aur_packages}" ] || { [ -n "${aur_packages_timeout}" ] && [ -n "${aur_helper}" ]; }; then
 	echo
 	# shellcheck disable=SC2154
 	# shellcheck source=src/lib/orphan_packages.sh
@@ -41,7 +44,8 @@ if [ -n "${aur_packages}" ]; then
 	fi
 fi
 
-if [ -n "${flatpak_packages}" ]; then
+# shellcheck disable=SC2154
+if [ -n "${flatpak_packages[*]}" ] || [ -n "${flatpak_packages_timeout}" ]; then
 	echo
 	main_msg "$(eval_gettext "Updating Flatpak Packages...\n")"
 

@@ -309,6 +309,7 @@ impl ksni::Tray for PackarchUpdateTray {
 
         // Add a menu group containing a separator and the "Run Packarch-Update", "Check for updates" & "Exit" buttons
         let desktop_file = self.desktop_file.clone();
+        let mirrors_desktop_file = self.desktop_file.clone();
 
         menu.extend([
             MenuItem::Separator,
@@ -328,6 +329,17 @@ impl ksni::Tray for PackarchUpdateTray {
                         Err(error) => error!("Failed to execute Packarch-Update check: {error}"),
                     },
                 ),
+                ..Default::default()
+            }
+            .into(),
+            StandardItem {
+                label: gettext("Rank mirrors"),
+                activate: Box::new(move |_| {
+                    tray_helpers::launch_packarch_update_action(
+                        &mirrors_desktop_file,
+                        "rank-mirrors",
+                    );
+                }),
                 ..Default::default()
             }
             .into(),

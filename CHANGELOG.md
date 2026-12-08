@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v5.0.3](https://github.com/packarch/packarch-update/releases/tag/v5.0.3) - 2026-12-08
+
+### Features
+
+- New `-m, --mirrors` option and "Rank mirrors" entry of the systray applet menu (desktop action `rank-mirrors`) to rank the mirrors by speed and update the mirrorlists (via `cachyos-rate-mirrors`)
+- When the update check times out, a message suggests ranking the mirrors
+
+### Fixes
+
+- Updates were not applied (while "The update has been applied" was displayed) when the update check timed out (slow mirror): the list shown came from the previous check and `pacman -Syu` was skipped. The update is now run in that case
+
 ## [v5.0.2](https://github.com/packarch/packarch-update/releases/tag/v5.0.2) - 2026-12-01
 
 ### Changes

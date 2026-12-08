@@ -34,6 +34,22 @@ pub fn launch_packarch_update(desktop_file: &Path) {
     }
 }
 
+// Helper to run a Packarch-Update desktop action (e.g. "rank-mirrors") from the desktop file (via `gio`)
+pub fn launch_packarch_update_action(desktop_file: &Path, action: &str) {
+    let Some(app) = DesktopAppInfo::from_filename(desktop_file) else {
+        error!("Failed to load Packarch-Update desktop file");
+        return;
+    };
+
+    if !app.list_actions().iter().any(|name| name.as_str() == action) {
+        error!("The \"{action}\" action is missing from the Packarch-Update desktop file");
+        return;
+    }
+
+    app.launch_action(action, None::<&gio::AppLaunchContext>);
+    info!("Packarch-Update \"{action}\" action launched");
+}
+
 // Helper to get the number of pending updates from the updates statefile
 pub fn get_updates_count(updates_statefile: &Path) -> usize {
     fs::read_to_string(updates_statefile)

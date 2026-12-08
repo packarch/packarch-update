@@ -7,7 +7,7 @@
 # General variables
 name="packarch-update"
 _name="Packarch-Update"
-version="5.0.2"
+version="5.0.3"
 option="${1}"
 
 # Define the directory containing libraries
@@ -126,6 +126,14 @@ case "${option}" in
 		# Source the "set_interval" library which displays or sets the interval between automated update checks
 		# shellcheck source=src/lib/set_interval.sh
 		source "${libdir}/set_interval.sh"
+	;;
+	-m|--mirrors)
+		# Check for requirements
+		check_su_cmd
+
+		# Source the "rank_mirrors" library which ranks the mirrors by speed and updates the mirrorlists
+		# shellcheck source=src/lib/rank_mirrors.sh
+		source "${libdir}/rank_mirrors.sh"
 	;;
 	--tray)
 		# Source the "tray" library which starts the Packarch-Update systray applet

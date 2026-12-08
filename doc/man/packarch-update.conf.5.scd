@@ -1,4 +1,4 @@
-packarch-update.conf(5) ["Packarch-Update 5.0.2" ["Packarch-Update Manual"]]
+packarch-update.conf(5) ["Packarch-Update 5.0.3" ["Packarch-Update Manual"]]
 
 # NAME
 

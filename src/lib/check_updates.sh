@@ -15,6 +15,8 @@ packages_exit_code=$?
 
 if [ "${packages_exit_code}" -eq 124 ]; then
 	warning_msg "$(eval_gettext "Unable to retrieve Packages updates (request timeout)\n")"
+	# A slow mirror is the usual cause: suggest ranking mirrors
+	warning_msg "$(eval_gettext "Your mirrors may be too slow, you can rank them with '\${name} --mirrors' (or from the \"Rank mirrors\" entry of the systray applet)\n")"
 	unset packages
 	packages_timeout="true"
 elif [ -n "${no_version}" ]; then

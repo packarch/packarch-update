@@ -1,4 +1,4 @@
-packarch-update(1) ["Packarch-Update 5.0.2" ["Packarch-Update Manual"]]
+packarch-update(1) ["Packarch-Update 5.0.3" ["Packarch-Update Manual"]]
 
 # NAME
 
@@ -57,6 +57,10 @@ If no option is passed, launch the relevant series of functions to perform a com
 
 *-D, --debug*
 	Display debug traces.
+
+*-m, --mirrors*
+	Rank the Arch Linux and CachyOS mirrors by speed and update the mirrorlists in `/etc/pacman.d` (via *cachyos-rate-mirrors*). Useful when a slow mirror makes update checks time out.
+	Also available from the "Rank mirrors" entry of the systray applet menu.
 
 *--gen-config*
 	Generate a default / example `packarch-update.conf` configuration file (see the *packarch-update.conf*(5) man page for more details).
@@ -187,6 +191,10 @@ See https://github.com/Vladimir-csp/xdg-terminal-exec?tab=readme-ov-file#configu
 *17* User didn't give the confirmation to proceed after being warned that another instance of Packarch-Update is already running.
 
 *18* Error when running Packarch-Update from the desktop notification action.
+
+*19* The *cachyos-rate-mirrors* package required by the `--mirrors` option isn't installed.
+
+*20* Error when ranking mirrors with the `--mirrors` option.
 
 # SEE ALSO
 

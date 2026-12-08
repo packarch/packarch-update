@@ -6,7 +6,7 @@
 # DrWeb56 <borodaxxx@gmail.com>, 2025
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 5.0.2\n"
+"Project-Id-Version: Packarch-Update 5.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-09-17 13:25+0500\n"
@@ -43,12 +43,19 @@ msgstr "Автоматическая проверка обновлений вк�
 msgid "Unable to retrieve Packages updates (request timeout)\\n"
 msgstr "Не удалось получить обновления пакетов (тайм-аут)\\n"
 
-#: src/lib/check_updates.sh:34
+#: src/lib/check_updates.sh:19
+#, sh-format
+msgid ""
+"Your mirrors may be too slow, you can rank them with '${name} --mirrors' (or "
+"from the \"Rank mirrors\" entry of the systray applet)\\n"
+msgstr ""
+
+#: src/lib/check_updates.sh:36
 #, sh-format
 msgid "Unable to retrieve AUR Packages updates (request timeout)\\n"
 msgstr "Не удалось получить обновления AUR-пакетов (тайм-аут)\\n"
 
-#: src/lib/check_updates.sh:48
+#: src/lib/check_updates.sh:50
 #, sh-format
 msgid "Unable to retrieve Flatpak packages updates (request timeout)\\n"
 msgstr "Не удалось получить обновления Flatpak-пакетов (тайм-аут)\\n"
@@ -301,10 +308,17 @@ msgstr ""
 
 #: src/lib/help.sh:20
 #, sh-format
+msgid ""
+"  -m, --mirrors     Rank the mirrors by speed and update the mirrorlists "
+"(requires cachyos-rate-mirrors)"
+msgstr ""
+
+#: src/lib/help.sh:21
+#, sh-format
 msgid "  -D, --debug       Display debug traces"
 msgstr "  -D, --debug       Показать отладочную информацию"
 
-#: src/lib/help.sh:21
+#: src/lib/help.sh:22
 #, sh-format
 msgid ""
 "  --gen-config      Generate a default / example '${name}.conf' "
@@ -314,7 +328,7 @@ msgstr ""
 "  --gen-config      Создать пример конфигурационного файла «${name}.conf». "
 "Используйте --force для перезаписи существующего файла"
 
-#: src/lib/help.sh:22
+#: src/lib/help.sh:23
 #, sh-format
 msgid ""
 "  --show-config     Display the '${name}.conf' configuration file currently "
@@ -322,21 +336,21 @@ msgid ""
 msgstr ""
 "  --show-config     Показать текущий конфигурационный файл «${name}.conf»"
 
-#: src/lib/help.sh:23
+#: src/lib/help.sh:24
 #, sh-format
 msgid ""
 "  --edit-config     Edit the '${name}.conf' configuration file currently "
 "used (if it exists)"
 msgstr "  --edit-config     Редактировать текущий файл «${name}.conf»"
 
-#: src/lib/help.sh:24
+#: src/lib/help.sh:25
 #, sh-format
 msgid ""
 "  --interval [Val]  Display or set the interval between automated update "
 "checks, as a whole number followed by min, h or d (e.g. '--interval 30min')"
 msgstr ""
 
-#: src/lib/help.sh:25
+#: src/lib/help.sh:26
 #, sh-format
 msgid ""
 "  --tray            Launch the ${_name} systray applet, you can optionally "
@@ -345,22 +359,22 @@ msgstr ""
 "  --tray            Запустить апплет ${_name} в системном трее. Добавьте --"
 "enable, чтобы автоматически запускать его при загрузке"
 
-#: src/lib/help.sh:26
+#: src/lib/help.sh:27
 #, sh-format
 msgid "  -h, --help        Display this help message and exit"
 msgstr "  -h, --help        Показать эту справку и выйти"
 
-#: src/lib/help.sh:27
+#: src/lib/help.sh:28
 #, sh-format
 msgid "  -V, --version     Display version information and exit"
 msgstr "  -V, --version     Показать версию и выйти"
 
-#: src/lib/help.sh:29
+#: src/lib/help.sh:30
 #, sh-format
 msgid "For more information, see the ${name}(1) man page."
 msgstr "Подробнее — в man-странице ${name}(1)."
 
-#: src/lib/help.sh:30
+#: src/lib/help.sh:31
 #, sh-format
 msgid ""
 "Certain options can be enabled, disabled or modified via the ${name}.conf "
@@ -677,6 +691,26 @@ msgstr ""
 msgid "No pacnew file found\\n"
 msgstr "Файлов pacnew не найдено\\n"
 
+#: src/lib/rank_mirrors.sh:8
+#, sh-format
+msgid "The cachyos-rate-mirrors package is required to rank mirrors\\n"
+msgstr ""
+
+#: src/lib/rank_mirrors.sh:12
+#, sh-format
+msgid "Ranking mirrors (this can take a few minutes)...\\n"
+msgstr ""
+
+#: src/lib/rank_mirrors.sh:17
+#, sh-format
+msgid "An error has occurred while ranking mirrors\\n"
+msgstr ""
+
+#: src/lib/rank_mirrors.sh:22
+#, sh-format
+msgid "Mirrors have been ranked\\n"
+msgstr ""
+
 #: src/lib/restart_services.sh:13
 #, sh-format
 msgid "Services:\\nThe following service requires a post upgrade restart\\n"
@@ -782,53 +816,53 @@ msgstr "Уже запущен экземпляр апплета ${_name} в си
 msgid "Starting the ${_name} systray applet"
 msgstr "Запуск апплета ${_name} в системном трее"
 
-#: src/lib/update.sh:9
+#: src/lib/update.sh:11
 #, sh-format
 msgid "Updating Packages...\\n"
 msgstr "Обновление пакетов...\\n"
 
-#: src/lib/update.sh:14 src/lib/update.sh:34 src/lib/update.sh:50
+#: src/lib/update.sh:16 src/lib/update.sh:37 src/lib/update.sh:54
 #, sh-format
 msgid ""
 "An error has occurred during the update process\\nThe update has been "
 "aborted\\n"
 msgstr "Во время обновления произошла ошибка\\nОбновление прервано\\n"
 
-#: src/lib/update.sh:29
+#: src/lib/update.sh:32
 #, sh-format
 msgid "Updating AUR Packages...\\n"
 msgstr "Обновление AUR-пакетов...\\n"
 
-#: src/lib/update.sh:46
+#: src/lib/update.sh:50
 #, sh-format
 msgid "Updating Flatpak Packages...\\n"
 msgstr "Обновление Flatpak-пакетов...\\n"
 
-#: src/lib/update.sh:61
+#: src/lib/update.sh:65
 #, sh-format
 msgid "The update has been applied\\n"
 msgstr "Обновление выполнено\\n"
 
-#: src/tray/src/tray_helpers.rs:116
+#: src/tray/src/tray_helpers.rs:132
 msgid "Next page"
 msgstr "Следующая страница"
 
-#: src/tray/src/tray_helpers.rs:261
+#: src/tray/src/tray_helpers.rs:277
 #, rust-format
 msgid "{days}d"
 msgstr "{days} дн."
 
-#: src/tray/src/tray_helpers.rs:264
+#: src/tray/src/tray_helpers.rs:280
 #, rust-format
 msgid "{hours}h"
 msgstr "{hours} ч"
 
-#: src/tray/src/tray_helpers.rs:267
+#: src/tray/src/tray_helpers.rs:283
 #, rust-format
 msgid "{minutes}m"
 msgstr "{minutes} мин"
 
-#: src/tray/src/tray_helpers.rs:270
+#: src/tray/src/tray_helpers.rs:286
 #, rust-format
 msgid "{seconds}s"
 msgstr "{seconds} с"
@@ -902,15 +936,19 @@ msgstr "Следующая проверка через {next_check}"
 msgid "Check frequency"
 msgstr "Проверить обновления"
 
-#: src/tray/src/tray.rs:316
+#: src/tray/src/tray.rs:317
 msgid "Run Packarch-Update"
 msgstr "Запустить Packarch-Update"
 
-#: src/tray/src/tray.rs:324
+#: src/tray/src/tray.rs:325
 msgid "Check for updates"
 msgstr "Проверить обновления"
 
-#: src/tray/src/tray.rs:335
+#: src/tray/src/tray.rs:336
+msgid "Rank mirrors"
+msgstr ""
+
+#: src/tray/src/tray.rs:347
 msgid "Exit"
 msgstr "Выход"
 

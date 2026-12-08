@@ -208,6 +208,12 @@ Valid units are `min` for minutes, `h` for hours and `d` for days.
 
 Packarch-Update applies the option through a systemd drop-in (`~/.config/systemd/user/packarch-update.timer.d/check-interval.conf`), right away when it is set from the systray applet, with `--interval` or with `packarch-update --edit-config`, otherwise at the next update check.
 
+### Rank the mirrors
+
+If the update check times out (a warning says so), a slow mirror is usually the cause: the update is then applied anyway, but it is slow too.
+
+To rank the Arch Linux and CachyOS mirrors by speed and update the mirrorlists in `/etc/pacman.d`, pick "Rank mirrors" in the systray applet menu or run `packarch-update --mirrors` (requires `cachyos-rate-mirrors`).
+
 ### Run Packarch-Update in a specific terminal emulator
 
 `gio` (used to launch the `packarch-update` terminal application via the `packarch-update.desktop` file when the systray applet is clicked) currently has a default limited list of known terminal emulators.  

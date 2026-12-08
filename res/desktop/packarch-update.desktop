@@ -20,3 +20,9 @@ Type=Application
 Terminal=true
 Exec=packarch-update
 Categories=Utility
+Actions=rank-mirrors;
+
+[Desktop Action rank-mirrors]
+Name=Rank mirrors
+Name[fr]=Classer les miroirs
+Exec=packarch-update --mirrors

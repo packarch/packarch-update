@@ -7,7 +7,7 @@
 # taotieren <admin@taotieren.com>, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 5.0.2\n"
+"Project-Id-Version: Packarch-Update 5.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-09-29 12:00+0800\n"
@@ -42,12 +42,19 @@ msgstr "已启用自动更新检查"
 msgid "Unable to retrieve Packages updates (request timeout)\\n"
 msgstr "无法获取软件包更新（请求超时）\\n"
 
-#: src/lib/check_updates.sh:34
+#: src/lib/check_updates.sh:19
+#, sh-format
+msgid ""
+"Your mirrors may be too slow, you can rank them with '${name} --mirrors' (or "
+"from the \"Rank mirrors\" entry of the systray applet)\\n"
+msgstr ""
+
+#: src/lib/check_updates.sh:36
 #, sh-format
 msgid "Unable to retrieve AUR Packages updates (request timeout)\\n"
 msgstr "无法获取 AUR 软件包更新（请求超时）\\n"
 
-#: src/lib/check_updates.sh:48
+#: src/lib/check_updates.sh:50
 #, sh-format
 msgid "Unable to retrieve Flatpak packages updates (request timeout)\\n"
 msgstr "无法获取 Flatpak 包更新（请求超时）\\n"
@@ -287,10 +294,17 @@ msgstr "  -s, --services    检查升级后需要重启的服务"
 
 #: src/lib/help.sh:20
 #, sh-format
+msgid ""
+"  -m, --mirrors     Rank the mirrors by speed and update the mirrorlists "
+"(requires cachyos-rate-mirrors)"
+msgstr ""
+
+#: src/lib/help.sh:21
+#, sh-format
 msgid "  -D, --debug       Display debug traces"
 msgstr "  -D, --debug       显示调试追踪信息"
 
-#: src/lib/help.sh:21
+#: src/lib/help.sh:22
 #, sh-format
 msgid ""
 "  --gen-config      Generate a default / example '${name}.conf' "
@@ -300,28 +314,28 @@ msgstr ""
 "  --gen-config      生成默认 / 示例 '${name}.conf' 配置文件，可选择性传入 '--"
 "force' 参数以覆盖任何已存在的 '${name}.conf' 配置文件"
 
-#: src/lib/help.sh:22
+#: src/lib/help.sh:23
 #, sh-format
 msgid ""
 "  --show-config     Display the '${name}.conf' configuration file currently "
 "used (if it exists)"
 msgstr "  --show-config     显示当前使用的 '${name}.conf' 配置文件（若存在）"
 
-#: src/lib/help.sh:23
+#: src/lib/help.sh:24
 #, sh-format
 msgid ""
 "  --edit-config     Edit the '${name}.conf' configuration file currently "
 "used (if it exists)"
 msgstr "  --edit-config     编辑当前使用的 '${name}.conf' 配置文件（若存在）"
 
-#: src/lib/help.sh:24
+#: src/lib/help.sh:25
 #, sh-format
 msgid ""
 "  --interval [Val]  Display or set the interval between automated update "
 "checks, as a whole number followed by min, h or d (e.g. '--interval 30min')"
 msgstr ""
 
-#: src/lib/help.sh:25
+#: src/lib/help.sh:26
 #, sh-format
 msgid ""
 "  --tray            Launch the ${_name} systray applet, you can optionally "
@@ -330,22 +344,22 @@ msgstr ""
 "  --tray            启动 ${_name} 系统托盘小程序，可选择性附加 '--enable' 参"
 "数以在开机时自动启动"
 
-#: src/lib/help.sh:26
+#: src/lib/help.sh:27
 #, sh-format
 msgid "  -h, --help        Display this help message and exit"
 msgstr "  -h, --help        显示此帮助信息并退出"
 
-#: src/lib/help.sh:27
+#: src/lib/help.sh:28
 #, sh-format
 msgid "  -V, --version     Display version information and exit"
 msgstr "  -V, --version     显示版本信息并退出"
 
-#: src/lib/help.sh:29
+#: src/lib/help.sh:30
 #, sh-format
 msgid "For more information, see the ${name}(1) man page."
 msgstr "更多信息，请参阅 ${name}(1) 手册页。"
 
-#: src/lib/help.sh:30
+#: src/lib/help.sh:31
 #, sh-format
 msgid ""
 "Certain options can be enabled, disabled or modified via the ${name}.conf "
@@ -648,6 +662,26 @@ msgstr "未应用 Pacnew 文件处理\\n请尽快处理这些文件\\n"
 msgid "No pacnew file found\\n"
 msgstr "未找到 Pacnew 文件\\n"
 
+#: src/lib/rank_mirrors.sh:8
+#, sh-format
+msgid "The cachyos-rate-mirrors package is required to rank mirrors\\n"
+msgstr ""
+
+#: src/lib/rank_mirrors.sh:12
+#, sh-format
+msgid "Ranking mirrors (this can take a few minutes)...\\n"
+msgstr ""
+
+#: src/lib/rank_mirrors.sh:17
+#, sh-format
+msgid "An error has occurred while ranking mirrors\\n"
+msgstr ""
+
+#: src/lib/rank_mirrors.sh:22
+#, sh-format
+msgid "Mirrors have been ranked\\n"
+msgstr ""
+
 #: src/lib/restart_services.sh:13
 #, sh-format
 msgid "Services:\\nThe following service requires a post upgrade restart\\n"
@@ -750,53 +784,53 @@ msgstr "已经有一个 ${_name} 系统托盘小程序实例正在运行"
 msgid "Starting the ${_name} systray applet"
 msgstr "正在启动 ${_name} 系统托盘小程序"
 
-#: src/lib/update.sh:9
+#: src/lib/update.sh:11
 #, sh-format
 msgid "Updating Packages...\\n"
 msgstr "正在更新软件包...\\n"
 
-#: src/lib/update.sh:14 src/lib/update.sh:34 src/lib/update.sh:50
+#: src/lib/update.sh:16 src/lib/update.sh:37 src/lib/update.sh:54
 #, sh-format
 msgid ""
 "An error has occurred during the update process\\nThe update has been "
 "aborted\\n"
 msgstr "更新过程中发生错误\\n更新已中止\\n"
 
-#: src/lib/update.sh:29
+#: src/lib/update.sh:32
 #, sh-format
 msgid "Updating AUR Packages...\\n"
 msgstr "正在更新 AUR 软件包...\\n"
 
-#: src/lib/update.sh:46
+#: src/lib/update.sh:50
 #, sh-format
 msgid "Updating Flatpak Packages...\\n"
 msgstr "正在更新 Flatpak 包...\\n"
 
-#: src/lib/update.sh:61
+#: src/lib/update.sh:65
 #, sh-format
 msgid "The update has been applied\\n"
 msgstr "已应用更新\\n"
 
-#: src/tray/src/tray_helpers.rs:116
+#: src/tray/src/tray_helpers.rs:132
 msgid "Next page"
 msgstr "下一页"
 
-#: src/tray/src/tray_helpers.rs:261
+#: src/tray/src/tray_helpers.rs:277
 #, rust-format
 msgid "{days}d"
 msgstr "{days} 天"
 
-#: src/tray/src/tray_helpers.rs:264
+#: src/tray/src/tray_helpers.rs:280
 #, rust-format
 msgid "{hours}h"
 msgstr "{hours} 小时"
 
-#: src/tray/src/tray_helpers.rs:267
+#: src/tray/src/tray_helpers.rs:283
 #, rust-format
 msgid "{minutes}m"
 msgstr "{minutes} 分钟"
 
-#: src/tray/src/tray_helpers.rs:270
+#: src/tray/src/tray_helpers.rs:286
 #, rust-format
 msgid "{seconds}s"
 msgstr "{seconds} 秒"
@@ -870,15 +904,19 @@ msgstr "下次检查：{next_check}"
 msgid "Check frequency"
 msgstr "检查更新"
 
-#: src/tray/src/tray.rs:316
+#: src/tray/src/tray.rs:317
 msgid "Run Packarch-Update"
 msgstr "运行 Packarch-Update"
 
-#: src/tray/src/tray.rs:324
+#: src/tray/src/tray.rs:325
 msgid "Check for updates"
 msgstr "检查更新"
 
-#: src/tray/src/tray.rs:335
+#: src/tray/src/tray.rs:336
+msgid "Rank mirrors"
+msgstr ""
+
+#: src/tray/src/tray.rs:347
 msgid "Exit"
 msgstr "退出"
 
