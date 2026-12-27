@@ -54,6 +54,9 @@ impl ksni::Tray for PackarchUpdateTray {
 
     // Set status
     fn status(&self) -> ksni::Status {
+        if self.icon_name() == "dialog-warning" {
+            return ksni::Status::Active;
+        }
         if env::var("PACKARCH_UPDATE_SHOW_TRAY_WHEN_RELEVANT").is_ok_and(|value| value == "true") {
             match tray_helpers::get_updates_count(&self.updates_statefile_type.all) {
                 0 => ksni::Status::Passive,
@@ -89,6 +92,9 @@ impl ksni::Tray for PackarchUpdateTray {
         ksni::ToolTip {
             title: self.id(),
             description: match tray_helpers::get_updates_count(&self.updates_statefile_type.all) {
+                _ if self.icon_name() == "dialog-warning" => {
+                    gettext("Update check failed. Click to retry.")
+                }
                 0 => gettext("System is up to date"),
                 1 => gettext("1 update available"),
                 count => {
@@ -122,10 +128,10 @@ impl ksni::Tray for PackarchUpdateTray {
         .filter(|statefile| tray_helpers::count_update_types(statefile))
         .count();
 
-        // Add the "System is up to date" or "X update(s) available" entry, depending on the number
-        // of pending updates
+        // Keep the last known package lists accessible after a failed check.
+        let failed = self.icon_name() == "dialog-warning";
         match tray_helpers::get_updates_count(&self.updates_statefile_type.all) {
-            0 => {
+            0 if !failed => {
                 menu.push(
                     StandardItem {
                         label: gettext("System is up to date"),
@@ -138,7 +144,9 @@ impl ksni::Tray for PackarchUpdateTray {
 
             count => {
                 let desktop_file = self.desktop_file.clone();
-                let label = if count == 1 {
+                let label = if failed {
+                    gettext("Update check failed. Click to retry.")
+                } else if count == 1 {
                     gettext("1 update available")
                 } else {
                     gettext("{count} updates available").replace("{count}", &count.to_string())
@@ -260,7 +268,9 @@ impl ksni::Tray for PackarchUpdateTray {
 
         // Add the "Check frequency" sub-menu (sets the "CheckInterval" option via "packarch-update --interval")
         let current_interval = match &self.pending_interval {
-            Some((interval, since)) if since.elapsed() < Duration::from_secs(10) => interval.clone(),
+            Some((interval, since)) if since.elapsed() < Duration::from_secs(10) => {
+                interval.clone()
+            }
             _ => tray_helpers::get_check_interval(),
         };
         let mut intervals: Vec<String> = CHECK_INTERVALS.iter().map(|i| i.to_string()).collect();
@@ -323,12 +333,12 @@ impl ksni::Tray for PackarchUpdateTray {
             .into(),
             StandardItem {
                 label: gettext("Check for updates"),
-                activate: Box::new(
-                    |_| match Command::new("packarch-update").arg("--check").spawn() {
+                activate: Box::new(|_| {
+                    match Command::new("packarch-update").arg("--check").spawn() {
                         Ok(_) => info!("Packarch-Update check executed"),
                         Err(error) => error!("Failed to execute Packarch-Update check: {error}"),
-                    },
-                ),
+                    }
+                }),
                 ..Default::default()
             }
             .into(),

@@ -12,7 +12,7 @@ fi
 main_msg "$(eval_gettext "Ranking mirrors (this can take a few minutes)...\n")"
 
 # shellcheck disable=SC2154
-if ! "${su_cmd}" cachyos-rate-mirrors; then
+if ! "${su_cmd}" packarch-mirrors --rank; then
 	echo
 	error_msg "$(eval_gettext "An error has occurred while ranking mirrors\n")" && quit_msg
 	exit 20

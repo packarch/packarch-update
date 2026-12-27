@@ -7,7 +7,7 @@
 # Eder Etxebarria <eder.etxebarria@ni.eus>, 2026
 msgid ""
 msgstr ""
-"Project-Id-Version: Packarch-Update 5.0.3\n"
+"Project-Id-Version: Packarch-Update 5.0.4\n"
 "Report-Msgid-Bugs-To: https://github.com/Antiz96/arch-update/issues\n"
 "POT-Creation-Date: 2024-03-17 16:22+0100\n"
 "PO-Revision-Date: 2026-10-23 13:30+0200\n"
@@ -40,28 +40,61 @@ msgstr "Errorea ALHP egiaztatzean:"
 msgid "Automated update checks have been enabled"
 msgstr "Eguneraketa-egiaztapen automatikoak gaituta daude"
 
-#: src/lib/check_updates.sh:17
+#: src/lib/check_repositories.sh:23
+#, sh-format
+msgid "Package update check failed. The previous results have been kept.\\n"
+msgstr ""
+
+#: src/lib/check_repositories.sh:46
+#, sh-format
+msgid "Could not verify a CachyOS database signature.\\n"
+msgstr ""
+
+#: src/lib/check_repositories.sh:48
+#, sh-format
+msgid "Check the CachyOS mirrors and run pacman -Syyu? [y/N]"
+msgstr ""
+
+#: src/lib/check_repositories.sh:51 src/lib/flatpak_unused_packages.sh:26
+#: src/lib/full_upgrade.sh:19 src/lib/kernel_reboot.sh:15
+#: src/lib/list_packages.sh:83 src/lib/orphan_packages.sh:26
+#: src/lib/packages_cache.sh:35 src/lib/pacnew_files.sh:21
+#, sh-format
+msgid "Y"
+msgstr "B"
+
+#: src/lib/check_repositories.sh:51 src/lib/flatpak_unused_packages.sh:20
+#: src/lib/flatpak_unused_packages.sh:26 src/lib/full_upgrade.sh:19
+#: src/lib/kernel_reboot.sh:15 src/lib/list_packages.sh:83
+#: src/lib/orphan_packages.sh:20 src/lib/orphan_packages.sh:26
+#: src/lib/packages_cache.sh:30 src/lib/packages_cache.sh:35
+#: src/lib/pacnew_files.sh:21
+#, sh-format
+msgid "y"
+msgstr "b"
+
+#: src/lib/check_repositories.sh:66
 #, sh-format
 msgid "Unable to retrieve Packages updates (request timeout)\\n"
 msgstr ""
 "Ezin izan dira paketeen eguneraketak eskuratu (eskaeraren denbora-muga "
 "gainditu da)\\n"
 
-#: src/lib/check_updates.sh:19
+#: src/lib/check_repositories.sh:67
 #, sh-format
 msgid ""
 "Your mirrors may be too slow, you can rank them with '${name} --mirrors' (or "
 "from the \"Rank mirrors\" entry of the systray applet)\\n"
 msgstr ""
 
-#: src/lib/check_updates.sh:36
+#: src/lib/check_updates.sh:27
 #, sh-format
 msgid "Unable to retrieve AUR Packages updates (request timeout)\\n"
 msgstr ""
 "Ezin izan dira AUR paketeen eguneraketak eskuratu (eskaeraren denbora-muga "
 "gainditu da)\\n"
 
-#: src/lib/check_updates.sh:50
+#: src/lib/check_updates.sh:41
 #, sh-format
 msgid "Unable to retrieve Flatpak packages updates (request timeout)\\n"
 msgstr ""
@@ -154,23 +187,6 @@ msgstr "Erabili gabeko Flatpak pakete hau orain kendu nahi duzu? [b/E]"
 #, sh-format
 msgid "Would you like to remove these Flatpak unused packages now? [y/N]"
 msgstr "Erabili gabeko Flatpak pakete hauek orain kendu nahi dituzu? [b/E]"
-
-#: src/lib/flatpak_unused_packages.sh:20 src/lib/flatpak_unused_packages.sh:26
-#: src/lib/full_upgrade.sh:19 src/lib/kernel_reboot.sh:15
-#: src/lib/list_packages.sh:83 src/lib/orphan_packages.sh:20
-#: src/lib/orphan_packages.sh:26 src/lib/packages_cache.sh:30
-#: src/lib/packages_cache.sh:35 src/lib/pacnew_files.sh:21
-#, sh-format
-msgid "y"
-msgstr "b"
-
-#: src/lib/flatpak_unused_packages.sh:26 src/lib/full_upgrade.sh:19
-#: src/lib/kernel_reboot.sh:15 src/lib/list_packages.sh:83
-#: src/lib/orphan_packages.sh:26 src/lib/packages_cache.sh:35
-#: src/lib/pacnew_files.sh:21
-#, sh-format
-msgid "Y"
-msgstr "B"
 
 #: src/lib/flatpak_unused_packages.sh:28
 #, sh-format
@@ -572,7 +588,7 @@ msgid "The update has been aborted\\n"
 msgstr "Eguneraketa bertan behera utzi da\\n"
 
 #: src/lib/notification.sh:16 src/lib/notification.sh:19
-#: src/tray/src/tray.rs:93 src/tray/src/tray.rs:142
+#: src/tray/src/tray.rs:99 src/tray/src/tray.rs:150
 #, sh-format
 msgid "1 update available"
 msgstr "Eguneraketa 1 erabilgarri"
@@ -874,30 +890,6 @@ msgstr "Flatpak paketeak eguneratzen...\\n"
 msgid "The update has been applied\\n"
 msgstr "Eguneraketa aplikatu da\\n"
 
-#: src/tray/src/tray_helpers.rs:132
-msgid "Next page"
-msgstr "Hurrengo orria"
-
-#: src/tray/src/tray_helpers.rs:277
-#, rust-format
-msgid "{days}d"
-msgstr "{days}d"
-
-#: src/tray/src/tray_helpers.rs:280
-#, rust-format
-msgid "{hours}h"
-msgstr "{hours}h"
-
-#: src/tray/src/tray_helpers.rs:283
-#, rust-format
-msgid "{minutes}m"
-msgstr "{minutes}m"
-
-#: src/tray/src/tray_helpers.rs:286
-#, rust-format
-msgid "{seconds}s"
-msgstr "{seconds}s"
-
 #: src/tray/src/tray.rs:34
 msgid "Every 10 minutes"
 msgstr ""
@@ -923,65 +915,93 @@ msgstr ""
 msgid "Custom ({interval})"
 msgstr ""
 
-#: src/tray/src/tray.rs:92 src/tray/src/tray.rs:131
+#: src/tray/src/tray.rs:96 src/tray/src/tray.rs:148
+msgid "Update check failed. Click to retry."
+msgstr ""
+
+#: src/tray/src/tray.rs:98 src/tray/src/tray.rs:137
 msgid "System is up to date"
 msgstr "Sistema eguneratuta dago"
 
-#: src/tray/src/tray.rs:95 src/tray/src/tray.rs:144
+#: src/tray/src/tray.rs:101 src/tray/src/tray.rs:152
 #, rust-format
 msgid "{count} updates available"
 msgstr "{count} eguneraketa erabilgarri"
 
-#: src/tray/src/tray.rs:167
+#: src/tray/src/tray.rs:175
 #, rust-format
 msgid "All ({count})"
 msgstr "Guztiak ({count})"
 
-#: src/tray/src/tray.rs:181
+#: src/tray/src/tray.rs:189
 #, rust-format
 msgid "Packages ({count})"
 msgstr "Paketeak ({count})"
 
-#: src/tray/src/tray.rs:197
+#: src/tray/src/tray.rs:205
 #, rust-format
 msgid "AUR ({count})"
 msgstr "AUR ({count})"
 
-#: src/tray/src/tray.rs:211
+#: src/tray/src/tray.rs:219
 #, rust-format
 msgid "Flatpak ({count})"
 msgstr "Flatpak ({count})"
 
-#: src/tray/src/tray.rs:233
+#: src/tray/src/tray.rs:241
 #, rust-format
 msgid "Last check {last_check} ago"
 msgstr "Azken egiaztapena duela {last_check}"
 
-#: src/tray/src/tray.rs:250
+#: src/tray/src/tray.rs:258
 #, rust-format
 msgid "Next check in {next_check}"
 msgstr "Hurrengo egiaztapena {next_check} barru"
 
-#: src/tray/src/tray.rs:284
+#: src/tray/src/tray.rs:294
 #, fuzzy
 msgid "Check frequency"
 msgstr "Eguneraketak bilatu"
 
-#: src/tray/src/tray.rs:317
+#: src/tray/src/tray.rs:327
 msgid "Run Packarch-Update"
 msgstr "Exekutatu Packarch-Update"
 
-#: src/tray/src/tray.rs:325
+#: src/tray/src/tray.rs:335
 msgid "Check for updates"
 msgstr "Eguneraketak bilatu"
 
-#: src/tray/src/tray.rs:336
+#: src/tray/src/tray.rs:346
 msgid "Rank mirrors"
 msgstr ""
 
-#: src/tray/src/tray.rs:347
+#: src/tray/src/tray.rs:357
 msgid "Exit"
 msgstr "Irten"
+
+#: src/tray/src/tray_helpers.rs:132
+msgid "Next page"
+msgstr "Hurrengo orria"
+
+#: src/tray/src/tray_helpers.rs:277
+#, rust-format
+msgid "{days}d"
+msgstr "{days}d"
+
+#: src/tray/src/tray_helpers.rs:280
+#, rust-format
+msgid "{hours}h"
+msgstr "{hours}h"
+
+#: src/tray/src/tray_helpers.rs:283
+#, rust-format
+msgid "{minutes}m"
+msgstr "{minutes}m"
+
+#: src/tray/src/tray_helpers.rs:286
+#, rust-format
+msgid "{seconds}s"
+msgstr "{seconds}s"
 
 #, sh-format
 #~ msgid ""

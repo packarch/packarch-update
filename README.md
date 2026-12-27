@@ -56,7 +56,7 @@ sudo pacman -S packarch-update
 Install required runtime dependencies:
 
 ```bash
-sudo pacman -S --needed bash systemd pacman pacman-contrib archlinux-contrib glibc libgcc curl fakeroot htmlq diffutils hicolor-icon-theme glib2 xdg-utils util-linux
+sudo pacman -S --needed bash python systemd pacman pacman-contrib archlinux-contrib glibc libgcc curl fakeroot htmlq diffutils hicolor-icon-theme glib2 xdg-utils util-linux
 ```
 
 Additional optional dependencies you might want or need:
@@ -213,6 +213,22 @@ Packarch-Update applies the option through a systemd drop-in (`~/.config/systemd
 If the update check times out (a warning says so), a slow mirror is usually the cause: the update is then applied anyway, but it is slow too.
 
 To rank the Arch Linux and CachyOS mirrors by speed and update the mirrorlists in `/etc/pacman.d`, pick "Rank mirrors" in the systray applet menu or run `packarch-update --mirrors` (requires `cachyos-rate-mirrors`).
+
+Packarch stages the ranking in a private mount namespace. For each active CachyOS mirrorlist (standard, v3 or v4), it tries up to five servers in order. The first usable HTTPS server must provide a matching database and signature for **every** enabled repository on that list. Verification uses `pacman-key --verify`. Failed candidates before that server are commented out until the next ranking. If a list has no verified candidate, the ranking is discarded. Changed lists are backed up with the `-backup` suffix.
+
+The same check applies to the scheduled `cachyos-rate-mirrors.service` through a systemd drop-in and to the Rank mirrors button in Packarch Hello 1.2.6 or later. Running the upstream `cachyos-rate-mirrors` command directly bypasses this integration.
+
+### Recover from a CachyOS database signature error
+
+Open Packarch-Update and confirm the proposed mirror check. It tests the current lists without ranking, then runs `pacman -Syyu` with the usual installation prompt and checks for updates again. Background checks never request administrator access. A failed check displays a warning in the tray and keeps the previous results.
+
+For systems unable to fetch this release, the standalone [mirror helper](src/packarch_mirrors.py) also works from a trusted copy of the source tree. It requires Python 3, curl, pacman and util-linux. Run the following from the root of that tree:
+
+```bash
+sudo /usr/bin/python3 -I src/packarch_mirrors.py --repair && sudo pacman -Syyu
+```
+
+Once installed, the helper is available as `sudo packarch-mirrors --repair`. It only adjusts mirrorlists. The subsequent full system upgrade refreshes pacman's cached databases.
 
 ### Run Packarch-Update in a specific terminal emulator
 

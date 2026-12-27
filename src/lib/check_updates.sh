@@ -7,19 +7,10 @@
 # shellcheck disable=SC2154
 touch "${statedir}"/last_updates_check{,_time,_packages,_aur,_flatpak}
 
-# shellcheck disable=SC2154
-checkupdates_db_tmpdir=$(mktemp -d "${checkupdates_db_tmpdir_prefix}XXXXX")
-# shellcheck disable=SC2154
-packages=$(CHECKUPDATES_DB="${checkupdates_db_tmpdir}" timeout "${update_check_timeout}" checkupdates --nocolor)
-packages_exit_code=$?
+# shellcheck source=src/lib/check_repositories.sh disable=SC2154
+source "${libdir}/check_repositories.sh"
 
-if [ "${packages_exit_code}" -eq 124 ]; then
-	warning_msg "$(eval_gettext "Unable to retrieve Packages updates (request timeout)\n")"
-	# A slow mirror is the usual cause: suggest ranking mirrors
-	warning_msg "$(eval_gettext "Your mirrors may be too slow, you can rank them with '\${name} --mirrors' (or from the \"Rank mirrors\" entry of the systray applet)\n")"
-	unset packages
-	packages_timeout="true"
-elif [ -n "${no_version}" ]; then
+if [ -n "${no_version}" ]; then
 	packages=$(echo "${packages}" | awk '{print $1}')
 fi
 

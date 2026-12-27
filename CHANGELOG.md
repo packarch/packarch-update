@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v5.0.4](https://github.com/packarch/packarch-update/tree/v5.0.4) - 2026-12-26
+
+- Check CachyOS database signatures before applying manual and scheduled mirror rankings.
+- Offer to repair failing CachyOS mirrors during an interactive update.
+- Keep the last successful results and show a tray warning when repository synchronization fails.
+
 ## [v5.0.3](https://github.com/packarch/packarch-update/releases/tag/v5.0.3) - 2026-12-08
 
 ### Features

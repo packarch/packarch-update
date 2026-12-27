@@ -1,4 +1,4 @@
-packarch-update(1) ["Packarch-Update 5.0.3" ["Packarch-Update Manual"]]
+packarch-update(1) ["Packarch-Update 5.0.4" ["Packarch-Update Manual"]]
 
 # NAME
 
@@ -59,7 +59,9 @@ If no option is passed, launch the relevant series of functions to perform a com
 	Display debug traces.
 
 *-m, --mirrors*
-	Rank the Arch Linux and CachyOS mirrors by speed and update the mirrorlists in `/etc/pacman.d` (via *cachyos-rate-mirrors*). Useful when a slow mirror makes update checks time out.
+	Rank the Arch Linux and CachyOS mirrors by speed via *cachyos-rate-mirrors*. Before applying the ranking, verify the signatures of the active CachyOS databases on up to five candidate mirrors per list. Keep the previous lists if no working mirror is found.
+
+	If a CachyOS database signature fails during a regular update, Packarch-Update offers to check the current mirrors and run *pacman -Syyu*. Checks with *--check* or *--list* never request administrator privileges.
 	Also available from the "Rank mirrors" entry of the systray applet menu.
 
 *--gen-config*
@@ -195,6 +197,8 @@ See https://github.com/Vladimir-csp/xdg-terminal-exec?tab=readme-ov-file#configu
 *19* The *cachyos-rate-mirrors* package required by the `--mirrors` option isn't installed.
 
 *20* Error when ranking mirrors with the `--mirrors` option.
+
+*21* Package update check failed or mirror repair was declined or unsuccessful. Previous results were retained.
 
 # SEE ALSO
 

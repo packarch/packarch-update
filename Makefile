@@ -24,12 +24,13 @@ endif
 	done
 
 test:
-	# Run some simple unit tests on basic functions
-	bats test/case/basic_functions.bats
+	bats test/case
+	python3 -B -m unittest discover -s test
 
 install:
 	# Install main script
 	install -Dm 755 "src/${pkgname}.sh" "${DESTDIR}${PREFIX}/bin/${pkgname}"
+	install -Dm 755 src/packarch_mirrors.py "${DESTDIR}${PREFIX}/bin/packarch-mirrors"
 
 	# Install libraries
 	install -Dm 755 src/lib/* -t "${DESTDIR}${PREFIX}/share/${pkgname}/lib/"
@@ -60,6 +61,8 @@ endif
 	# Install systemd units
 	install -Dm 644 "res/systemd/${pkgname}.service" "${DESTDIR}${PREFIX}/lib/systemd/user/${pkgname}.service"
 	install -Dm 644 "res/systemd/${pkgname}.timer" "${DESTDIR}${PREFIX}/lib/systemd/user/${pkgname}.timer"
+	install -Dm 644 res/systemd/packarch-mirrors.conf "${DESTDIR}${PREFIX}/lib/systemd/system/cachyos-rate-mirrors.service.d/packarch-mirrors.conf"
+	sed -i 's|@PREFIX@|${PREFIX}|g' "${DESTDIR}${PREFIX}/lib/systemd/system/cachyos-rate-mirrors.service.d/packarch-mirrors.conf"
 
 	# Install shell completions
 	install -Dm 644 "res/completions/${pkgname}.bash" "${DESTDIR}${PREFIX}/share/bash-completion/completions/${pkgname}"
@@ -98,6 +101,8 @@ clean:
 uninstall:
 	# Delete main script
 	rm -f "${DESTDIR}${PREFIX}/bin/${pkgname}"
+	rm -f "${DESTDIR}${PREFIX}/bin/packarch-mirrors"
+	rm -f "${DESTDIR}${PREFIX}/lib/systemd/system/cachyos-rate-mirrors.service.d/packarch-mirrors.conf"
 
 	# Delete share folder (contains libraries and example config)
 	rm -rf "${DESTDIR}${PREFIX}/share/${pkgname}/"
